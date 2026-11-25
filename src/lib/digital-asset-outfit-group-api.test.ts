@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { PATCH, POST } from "../app/api/digital-assets/[id]/outfit-groups/route";
+import { POST as upload } from "../app/api/digital-assets/[id]/references/route";
+import { addDigitalAssetReference, createDigitalAsset, type DigitalAsset } from "./digital-assets";
+
+test("outfit endpoints protect local writes and validate grouping and multipart upload ownership", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "yingzao-outfit-api-"));
+  const oldPath = process.env.YINGZAO_DIGITAL_ASSETS_PATH;
+  const oldMedia = process.env.YINGZAO_MEDIA_PATH;
+  const options = { storagePath: join(root, "assets.json"), mediaRoot: join(root, "media") };
+  process.env.YINGZAO_DIGITAL_ASSETS_PATH = options.storagePath;
+  process.env.YINGZAO_MEDIA_PATH = options.mediaRoot;
+  t.after(async () => {
+    if (oldPath === undefined) delete process.env.YINGZAO_DIGITAL_ASSETS_PATH; else process.env.YINGZAO_DIGITAL_ASSETS_PATH = oldPath;
+    if (oldMedia === undefined) delete process.env.YINGZAO_MEDIA_PATH; else process.env.YINGZAO_MEDIA_PATH = oldMedia;
+    await rm(root, { recursive: true, force: true });
+  });
+  const asset = await createDigitalAsset({ name: "测试人物", kind: "character" }, options);
+  const reference = await addDigitalAssetReference(asset.id, { label: "正面", role: "outfit", name: "front.png", type: "image/png", bytes: new Uint8Array([1]) }, options);
+  const url = `http://localhost:3000/api/digital-assets/${asset.id}/outfit-groups`;
+  const context = { params: Promise.resolve({ id: asset.id }) };
+  const request = (body: unknown, method = "POST", origin = "http://localhost:3000") => new Request(url, { method, headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body) });
+  const before = await readFile(options.storagePath, "utf8");
+  assert.equal((await POST(request({ name: "未授权" }, "POST", "https://example.com"), context)).status, 403);
+  assert.equal(await readFile(options.storagePath, "utf8"), before);
+  assert.equal((await POST(request({ name: 123 }), context)).status, 400);
+  const created = await POST(request({ name: "棕白夏日", referenceIds: [reference.id] }), context);
+  assert.equal(created.status, 201);
+  const grouped = await created.json() as DigitalAsset;
+  const groupId = grouped.outfitGroups![0].id;
+  assert.equal((await PATCH(request({ referenceIds: [reference.id] }, "PATCH"), context)).status, 400);
+  assert.equal((await PATCH(request({ referenceIds: [reference.id], groupId: "foreign" }, "PATCH"), context)).status, 400);
+  const moved = await PATCH(request({ referenceIds: [reference.id], groupId: null }, "PATCH"), context);
+  assert.equal(moved.status, 200);
+  assert.equal(((await moved.json()) as DigitalAsset).references[0].outfitGroupId, undefined);
+  const form = new FormData();
+  form.set("file", new File([new Uint8Array([1, 2])], "back.png", { type: "image/png" }));
+  form.set("role", "outfit"); form.set("outfitGroupId", groupId);
+  const uploaded = await upload(new Request(url.replace("outfit-groups", "references"), { method: "POST", headers: { origin: "http://localhost:3000" }, body: form }), context);
+  assert.equal(uploaded.status, 201);
+  assert.equal((await uploaded.json()).outfitGroupId, groupId);
+});

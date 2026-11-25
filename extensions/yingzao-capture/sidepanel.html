@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>映造助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-surface="sidepanel">
+  <main>
+    <label class="service-target">映造位置<select id="service-target"><option value="local">本机</option><option value="cloud">云端 · studio.example.org</option></select></label>
+    <section class="prompt" id="prompt-section"><div class="section-head"><h2>提示词</h2><span id="capture-state">正在读取</span></div><pre id="prompt-text"></pre><a id="source-link" href="#">查看来源 ↗</a></section>
+    <p class="notice" id="notice" hidden></p>
+    <section id="image-section"><div class="section-head"><h2>图片</h2><span id="image-count"></span></div><div class="image-grid" id="images"></div><button class="more" id="show-more-images" hidden>加载更多图片</button></section>
+    <section><div class="section-head"><h2 id="video-title">视频</h2><span id="video-count"></span></div><div class="video-list" id="videos"></div><button class="permission" id="enable-video" hidden>检测更多视频</button><button class="more" id="show-more" hidden>显示全部视频</button></section>
+  </main>
+  <footer class="action-bar" id="action-bar"><button id="switch-surface" type="button">弹窗显示</button><button id="open-yingzao" type="button">打开映造</button><button class="primary" id="save-capture" type="button">保存</button></footer>
+  <script src="vendor/hls.min.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

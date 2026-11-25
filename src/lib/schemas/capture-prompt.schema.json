@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "mediaType": { "type": "string", "enum": ["image", "video"] },
+    "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 24 },
+      "minItems": 2,
+      "maxItems": 5
+    },
+    "translation": {
+      "type": "object",
+      "properties": {
+        "positive": { "type": "string" },
+        "negative": { "type": "string" }
+      },
+      "required": ["positive", "negative"],
+      "additionalProperties": false
+    },
+    "imageStructure": {
+      "type": "object",
+      "properties": {
+        "useCase": { "type": "string" },
+        "assetType": { "type": "string" },
+        "primaryRequest": { "type": "string" },
+        "inputImages": { "type": "string" },
+        "sceneBackdrop": { "type": "string" },
+        "subject": { "type": "string" },
+        "styleMedium": { "type": "string" },
+        "compositionFraming": { "type": "string" },
+        "lightingMood": { "type": "string" },
+        "colorPalette": { "type": "string" },
+        "materialsTextures": { "type": "string" },
+        "textVerbatim": { "type": "string" },
+        "constraints": { "type": "string" },
+        "avoid": { "type": "string" },
+        "suggestion": { "type": "string" }
+      },
+      "required": [
+        "useCase",
+        "assetType",
+        "primaryRequest",
+        "inputImages",
+        "sceneBackdrop",
+        "subject",
+        "styleMedium",
+        "compositionFraming",
+        "lightingMood",
+        "colorPalette",
+        "materialsTextures",
+        "textVerbatim",
+        "constraints",
+        "avoid",
+        "suggestion"
+      ],
+      "additionalProperties": false
+    },
+    "structure": {
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "appearance": { "type": "string" },
+        "action": { "type": "string" },
+        "scene": { "type": "string" },
+        "composition": { "type": "string" },
+        "lighting": { "type": "string" },
+        "style": { "type": "string" },
+        "constraints": { "type": "string" },
+        "subjectMotion": { "type": "string" },
+        "environmentMotion": { "type": "string" },
+        "cameraMotion": { "type": "string" },
+        "timing": { "type": "string" },
+        "openingFrame": { "type": "string" },
+        "endingFrame": { "type": "string" }
+      },
+      "required": [
+        "subject",
+        "appearance",
+        "action",
+        "scene",
+        "composition",
+        "lighting",
+        "style",
+        "constraints",
+        "subjectMotion",
+        "environmentMotion",
+        "cameraMotion",
+        "timing",
+        "openingFrame",
+        "endingFrame"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": ["title", "mediaType", "category", "tags", "translation", "imageStructure", "structure"],
+  "additionalProperties": false
+}

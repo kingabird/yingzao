@@ -1,0 +1,48 @@
+.backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; overscroll-behavior: none; padding: 20px; background: rgba(5, 6, 8, .78); backdrop-filter: blur(9px); animation: backdrop-in 180ms ease-out; }
+.dialog { position: relative; width: max-content; height: max-content; max-width: min(1200px, calc(100dvw - 40px)); max-height: calc(100dvh - 40px); overscroll-behavior-x: none; animation: dialog-in 180ms ease-out; }
+.dialog :global(.native-image-carousel) { display: flex; width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.dialog :global(.native-image-carousel::-webkit-scrollbar) { display: none; }
+.dialog :global(.native-image-carousel-slide) { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.dialog :global(.native-image-carousel-dialog) { position: relative; overflow: hidden; overscroll-behavior-x: none; border-radius: 10px; background: #08090b; box-shadow: 0 24px 72px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .2) inset; touch-action: none; transition: width 160ms ease, height 160ms ease; }
+.dialog :global(.native-image-carousel-dialog-track) { height: 100%; border-radius: inherit; }
+.dialog :global(.native-image-carousel-dialog-track .native-image-carousel-slide) { height: 100%; overflow: hidden; }
+.dialog :global(.native-image-carousel-dialog-slide-viewport) { width: 100%; height: 100%; overflow: hidden; }
+.dialog :global(.native-image-carousel-dialog-viewport) { width: 100%; height: 100%; overflow: auto; overscroll-behavior-x: none; overscroll-behavior-y: contain; scrollbar-width: none; }
+.dialog :global(.native-image-carousel-dialog[data-mode="pan"] .native-image-carousel-dialog-viewport) { overflow: hidden; }
+.dialog :global(.native-image-carousel-dialog-viewport::-webkit-scrollbar) { display: none; }
+.dialog :global(.native-image-carousel-dialog-canvas) { display: grid; place-items: center; min-width: 100%; min-height: 100%; }
+.dialog :global(.native-image-carousel-dialog-canvas.image-preview-slide-next) { animation: slide-in-from-right 240ms cubic-bezier(.22, .8, .28, 1); }
+.dialog :global(.native-image-carousel-dialog-canvas.image-preview-slide-previous) { animation: slide-in-from-left 240ms cubic-bezier(.22, .8, .28, 1); }
+.dialog :global(.native-image-carousel-dialog img) { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; user-select: none; -webkit-user-drag: none; }
+.dialog :global(.native-image-carousel-dialog[data-pan-enabled="true"]) { cursor: grab; }
+.dialog :global(.native-image-carousel-dialog[data-pan-enabled="true"]:active) { cursor: grabbing; }
+.close { position: absolute; z-index: 4; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: #fff5ef; border: 1px solid rgba(255, 255, 255, .26); border-radius: 50%; background: rgba(12, 13, 16, .58); font: 22px/1 inherit; cursor: pointer; }
+.close:hover { border-color: rgba(255, 255, 255, .5); background: rgba(12, 13, 16, .8); }
+.close:focus-visible, .navigation:focus-visible { outline: 2px solid #f1a588; outline-offset: 2px; }
+.navigation { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: #fff5ef; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(12, 13, 16, .5); font: 23px/1 inherit; cursor: pointer; transform: translateY(-50%); transition: border-color 180ms ease; }
+.navigation:hover { border-color: rgba(255, 255, 255, .8); }
+.navigation[data-direction="previous"] { left: 12px; }
+.navigation[data-direction="next"] { right: 12px; }
+.zoom { position: absolute; z-index: 4; bottom: 12px; left: 50%; display: flex; align-items: center; height: calc(var(--button-height) + 2px); overflow: hidden; color: #fff5ef; border: 1px solid rgba(255, 255, 255, .2); border-radius: 22px; background: rgba(31, 33, 37, .86); box-shadow: 0 8px 24px rgba(0, 0, 0, .3); transform: translateX(-50%); }
+.zoom button { display: grid; place-items: center; width: var(--button-height); height: var(--button-height); padding: 0; color: inherit; border: 0; background: transparent; font: 24px/1 inherit; cursor: pointer; }
+.zoom output { display: grid; place-items: center; min-width: 58px; color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
+.zoom button:hover:not(:disabled) { background: rgba(255, 255, 255, .1); }
+.zoom button:focus-visible { outline: 2px solid #f1a588; outline-offset: -3px; }
+.zoom button:disabled { cursor: default; opacity: .36; }
+
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes slide-in-from-right { from { opacity: .35; transform: translateX(12%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-in-from-left { from { opacity: .35; transform: translateX(-12%); } to { opacity: 1; transform: translateX(0); } }
+
+@media (max-width: 600px) {
+  .backdrop { padding: 10px; overflow: hidden; }
+  .dialog { max-width: calc(100dvw - 20px); max-height: calc(100dvh - 20px); }
+  .navigation[data-direction="previous"] { left: 6px; }
+  .navigation[data-direction="next"] { right: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .dialog, .dialog :global(.native-image-carousel-dialog-canvas.image-preview-slide-next), .dialog :global(.native-image-carousel-dialog-canvas.image-preview-slide-previous) { animation: none; }
+  .dialog :global(.native-image-carousel-dialog) { transition: none; }
+}

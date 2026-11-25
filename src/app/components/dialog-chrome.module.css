@@ -1,0 +1,25 @@
+.header { position: relative; padding: 0 52px 20px 0; border-bottom: 1px solid var(--line); }
+.eyebrow { color: #d98a70; }
+.header h2 { margin: 7px 0 0; color: #fff4ee; font-size: 22px; letter-spacing: -.035em; }
+.description { max-width: 620px; margin: 9px 0 0; color: #a9a4a1; font-size: 12px; line-height: 1.65; }
+.close { position: absolute; top: 0; right: 0; width: var(--button-height); height: var(--button-height); border: 1px solid var(--line); border-radius: var(--control-radius); color: #aeb5bb; background: rgba(255, 255, 255, .025); cursor: pointer; }
+.close:hover:not(:disabled) { border-color: rgba(216, 90, 50, .58); color: #fff5ef; background: rgba(216, 90, 50, .12); }
+.close:focus-visible { outline: 2px solid #f1a588; outline-offset: 2px; }
+.actions { position: sticky; z-index: 2; bottom: calc(var(--dialog-surface-padding) * -1); display: flex; align-items: center; justify-content: flex-end; gap: 24px; margin: 20px calc(var(--dialog-surface-padding) * -1) calc(var(--dialog-surface-padding) * -1); padding: 18px var(--dialog-surface-padding) var(--dialog-surface-padding); border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(25, 28, 34, .96), var(--bg-elevated) 35%); }
+.actions[data-has-note="true"] { justify-content: space-between; }
+.note { max-width: 420px; color: #7f8892; font-size: 11px; line-height: 1.55; }
+.actions > div { display: flex; gap: 9px; }
+.actions button { min-height: var(--button-height); padding: 0 16px; border: 1px solid var(--line); border-radius: var(--control-radius); color: #c9cdd1; background: transparent; cursor: pointer; height: var(--button-height); }
+.actions button:last-child { border-color: rgba(216, 90, 50, .68); color: #fff7f2; background: var(--action-bg); }
+.actions button:hover:not(:disabled) { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .05); }
+.actions button:last-child:hover:not(:disabled) { border-color: rgba(216, 90, 50, .78); background: var(--action-bg-hover); }
+.actions button:active:not(:disabled) { background: rgba(255, 255, 255, .08); }
+.actions button:last-child:active:not(:disabled) { background: var(--action-bg-active); }
+.actions button:focus-visible { outline: 2px solid #f1a588; outline-offset: 2px; }
+.actions button:disabled { opacity: .48; cursor: not-allowed; }
+
+@media (max-width: 780px) {
+  .header { padding-bottom: 18px; }
+  .actions { align-items: stretch; flex-direction: column; gap: 12px; padding: 16px var(--dialog-surface-padding) var(--dialog-surface-padding); }
+  .actions > div { display: grid; grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "paragraphBreakOffsets": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "maxItems": 60
+    }
+  },
+  "required": ["paragraphBreakOffsets"],
+  "additionalProperties": false
+}

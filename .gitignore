@@ -1,0 +1,33 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.agents/
+.superpowers/
+.worktrees/
+.DS_Store
+.env
+.env.*
+!.env.example
+.runtime/
+
+# Runtime data is private by default, including future modules.
+/data/**
+!/data/weekly-reviews/
+/data/weekly-reviews/**
+!/data/weekly-reviews/.gitkeep
+/examples/local/
+/tmp/
+/.baoyu-skills/
+/opensource-staging/
+
+# Local generated media and agent previews
+/generated/
+/public/generated/
+
+# Local reference artifacts and generated output
+/artifacts/
+/output/
+
+# Generated code export verification manifest
+/SNAPSHOT.json

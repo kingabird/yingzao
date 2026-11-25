@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">映造助手</title>
+  <rect x="56" y="56" width="912" height="912" rx="244" fill="#191c22" stroke="#d85a32" stroke-width="32"/>
+  <g fill="none" stroke="#f2f0ea" stroke-linecap="round" stroke-linejoin="round" stroke-width="72">
+    <path d="M384 288h-96v96"/>
+    <path d="M640 288h96v96"/>
+    <path d="M736 640v96h-96"/>
+    <path d="M384 736h-96v-96"/>
+  </g>
+  <path d="M512 336c22 90 86 154 176 176-90 22-154 86-176 176-22-90-86-154-176-176 90-22 154-86 176-176Z" fill="#d85a32"/>
+  <circle cx="512" cy="512" r="36" fill="#f2f0ea"/>
+</svg>

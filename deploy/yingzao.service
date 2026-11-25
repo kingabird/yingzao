@@ -1,0 +1,33 @@
+[Unit]
+Description=Yingzao content workspace
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=yingzao
+Group=yingzao
+WorkingDirectory=/opt/yingzao/current
+EnvironmentFile=/etc/yingzao/yingzao.env
+Environment=NODE_ENV=production
+Environment=HOME=/var/lib/yingzao
+Environment=NODE_OPTIONS=--max-old-space-size=384
+ExecStart=/usr/bin/node /opt/yingzao/current/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/yingzao /opt/yingzao/current/.next
+MemoryAccounting=true
+MemoryHigh=640M
+MemoryMax=768M
+MemorySwapMax=512M
+
+[Install]
+WantedBy=multi-user.target

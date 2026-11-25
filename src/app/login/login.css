@@ -1,0 +1,14 @@
+.login-page { min-height: 100svh; display: grid; place-items: center; padding: 32px 16px; background: radial-gradient(circle at 50% 0, rgba(216,90,50,.08), transparent 36rem), var(--bg-deep); }
+.login-card { width: min(100%, 400px); padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-surface); }
+.login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; font-size: 20px; font-weight: 700; letter-spacing: .08em; }
+.login-brand span { color: var(--fg-muted); font: 10px ui-monospace, monospace; letter-spacing: .16em; }
+.login-card h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -.04em; }
+.login-intro { margin: 12px 0 28px; color: var(--fg-muted); font-size: var(--body-font-size); line-height: 1.7; }
+.login-form { display: grid; gap: 8px; }
+.login-form label { color: var(--fg); font-size: var(--body-font-size); }
+.login-form input { min-width: 0; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--fg); background: rgba(255,255,255,.025); font: inherit; font-size: var(--body-font-size); transition: border-color 180ms ease, background 180ms ease; }
+.login-form input:hover:not(:disabled) { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.05); }
+.login-form input:disabled { opacity: .55; }
+.login-form button { width: 100%; margin-top: 8px; }
+.login-error { margin: 0; color: var(--red); font-size: var(--body-font-size); line-height: 1.7; overflow-wrap: anywhere; }
+@media (max-width: 430px) { .login-card { padding: 24px; } }

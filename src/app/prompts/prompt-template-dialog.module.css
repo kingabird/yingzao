@@ -1,0 +1,29 @@
+.preview p, .fields small { color: var(--fg-muted); font-size: 12px; line-height: 1.7; margin: 0; }
+.templates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.templates button { min-height: var(--button-height); border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--bg-elevated); color: var(--fg); padding: 0 14px; cursor: pointer; text-align: left; height: var(--button-height); }
+.templates button:hover { background: var(--bg-surface); border-color: var(--card-hover-border); }
+.templates button:active { background: var(--bg-deep); }
+.templates button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.templates button[aria-pressed="true"] { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 10%, var(--bg-elevated)); }
+.templates strong, .templates span { display: block; }
+.templates strong { font-size: 14px; margin-bottom: 6px; }
+.templates span { font-size: 12px; line-height: 1.6; color: var(--fg-muted); }
+.body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.fields { display: grid; gap: 16px; min-width: 0; }
+.fields label { display: grid; gap: 8px; font-size: 14px; min-width: 0; }
+.basics { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px; }
+.fields input, .fields textarea { width: 100%; min-width: 0; min-height: 44px; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--control-radius); background: rgba(255,255,255,.03); color: var(--fg); font: inherit; line-height: 1.6; }
+.fields textarea { resize: vertical; }
+.fields input:hover, .fields textarea:hover { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.05); }
+.preview { position: sticky; top: 0; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-deep); }
+.preview h3 { margin: 0 0 8px; font-size: 16px; }
+.preview pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 14px; line-height: 1.8; max-height: 58vh; overflow-y: auto; margin: 20px 0 0; }
+@media (max-width: 780px) {
+  .templates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .preview { position: static; }
+  .preview pre { max-height: 320px; }
+}
+@media (max-width: 460px) {
+  .basics { grid-template-columns: minmax(0, 1fr); }
+}
