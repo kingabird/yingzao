@@ -23,10 +23,10 @@
 
 ## 本地运行
 
-准备 Git 和 Node.js。支持的 Node.js 版本为 22.22.2 起的 22.x、24.15.0 起的 24.x，或 26.0.0 及以上。将下面的 `REPOSITORY_URL` 替换为公开仓库页面的克隆地址。
+准备 Git 和 Node.js。支持的 Node.js 版本为 22.22.2 起的 22.x、24.15.0 起的 24.x，或 26.0.0 及以上。使用下面的公开仓库地址克隆代码。
 
 ```bash
-git clone REPOSITORY_URL yingzao
+git clone https://github.com/kingabird/yingzao.git yingzao
 cd yingzao
 cp .env.example .env.local
 npm ci
