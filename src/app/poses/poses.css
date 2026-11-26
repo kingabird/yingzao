@@ -140,7 +140,8 @@
 .pose-reader-gallery .native-image-carousel { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 0; -webkit-overflow-scrolling: touch; }
 .pose-reader-gallery .native-image-carousel::-webkit-scrollbar { display: none; }
 .pose-reader-gallery .native-image-carousel-slide { position: relative; display: block; flex: 0 0 100%; min-width: 0; height: 100%; min-height: 0; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-.pose-reader-gallery .result-media { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Prompt-page styles can remain loaded after client navigation; keep this viewport independent. */
+.pose-reader-gallery .result-media { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; max-width: none; max-height: none; border: 0; border-radius: 0; object-fit: contain; }
 .pose-reader-gallery .pose-placeholder { min-height: 100%; }
 .pose-reader-nav { position: absolute; z-index: 2; top: 50%; width: var(--button-height); height: var(--button-height); padding: 0; opacity: 0; pointer-events: none; color: var(--fg); border: 1px solid var(--line); border-radius: 50%; background: var(--bg-surface); font-size: 30px; line-height: 1; cursor: pointer; transform: translateY(-50%); transition: opacity 180ms ease, border-color 180ms ease, background 180ms ease; }
 .pose-reader-nav[data-direction="previous"] { left: 12px; }
