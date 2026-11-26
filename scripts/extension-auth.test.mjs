@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readPublicationImage } from "../extensions/yingzao-capture/publication-image.mjs";
-import { serviceBases, sessionForTarget } from "../extensions/yingzao-capture/service-target.mjs";
+import { LOCAL_SERVICE_BASES, localCaptureSession } from "../extensions/yingzao-capture/service-target.mjs";
 
 const session = { localBase: "http://127.0.0.1:3000", publicationId: "publication-a", publicationSource: "pose", handoffToken: "fixture-publication-capability" };
 
@@ -28,23 +28,20 @@ test("logged-out image requests surface login failure without returning bytes", 
   await assert.rejects(readPublicationImage(session, "image-a", async () => new Response(null, { status: 401 })), /请先在 Chrome 中登录映造/);
 });
 
-test("cloud selection uses only the intended origin and resets foreign capture IDs", () => {
-  assert.deepEqual(serviceBases("cloud"), ["https://studio.example.org"]);
-  assert.deepEqual(serviceBases("untrusted"), ["http://127.0.0.1:3000", "http://localhost:3000"]);
-  const old = { rawText: "fixture prompt", sourceUrl: "https://example.com/source", capture: { id: "local-record" }, images: [{ url: "https://example.com/image.png" }] };
-  const cloud = sessionForTarget(old, "cloud");
-  assert.equal(cloud.capture, undefined);
-  assert.equal(cloud.pendingCapture.rawText, old.rawText);
-  assert.deepEqual(cloud.images, old.images);
-  assert.equal(sessionForTarget(cloud, "cloud"), cloud);
+test("local-only extension discards an old cloud capture ID and keeps the unsaved draft", () => {
+  assert.deepEqual(LOCAL_SERVICE_BASES, ["http://127.0.0.1:3000", "http://localhost:3000"]);
+  const old = { serviceTarget: "cloud", rawText: "fixture prompt", sourceUrl: "https://example.com/source", capture: { id: "cloud-record" }, images: [{ url: "https://example.com/image.png" }] };
+  const local = localCaptureSession(old);
+  assert.equal(local.serviceTarget, "local");
+  assert.equal(local.capture, undefined);
+  assert.equal(local.pendingCapture.rawText, old.rawText);
+  assert.deepEqual(local.images, old.images);
+  assert.equal(localCaptureSession(local), local);
 });
 
-test("cloud publication image reads retain both login and capability checks", async () => {
-  const base64 = await readPublicationImage({ ...session, localBase: "https://studio.example.org" }, "image-a", async (url, init) => {
-    assert.equal(url, "https://studio.example.org/api/pose-publications/publication-a/images/image-a");
-    assert.equal(init.credentials, "include");
-    assert.equal(init.headers.authorization, `Bearer ${session.handoffToken}`);
-    return new Response(new Uint8Array([1, 2, 3]));
-  });
-  assert.equal(base64, "AQID");
+test("publication image requests reject the former cloud target before fetching", async () => {
+  const cloudSession = { ...session, localBase: "https://studio.example.org" };
+  await assert.rejects(readPublicationImage(cloudSession, "image-a", async () => {
+    assert.fail("unexpected network request");
+  }), /发布图片请求无效/);
 });

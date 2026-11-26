@@ -37,8 +37,8 @@ test("accepts only configured publication origins", () => {
     handoffToken: "secret-token",
     localBase: "https://attacker.test",
   }), undefined);
-  assert.ok(normalizeXiaohongshuPublishCommand({ publicationId: "publication-a", handoffToken: "fixture", localBase: "https://studio.example.org" }));
-  assert.ok(normalizeDouyinPublishCommand({ publicationId: "publication-a", handoffToken: "fixture", localBase: "https://studio.example.org" }));
+  assert.equal(normalizeXiaohongshuPublishCommand({ publicationId: "publication-a", handoffToken: "fixture", localBase: "https://studio.example.org" }), undefined);
+  assert.equal(normalizeDouyinPublishCommand({ publicationId: "publication-a", handoffToken: "fixture", localBase: "https://studio.example.org" }), undefined);
   assert.equal(normalizeDouyinPublishCommand({ publicationId: "publication-a", handoffToken: "fixture", localBase: "https://studio.example.org.attacker.test" }), undefined);
   assert.equal(normalizeXiaohongshuPublishCommand({
     publicationId: "../publication-a",
@@ -75,7 +75,7 @@ test("extension declares only Xiaohongshu and Douyin publishers without publishi
   ]);
   const manifest = JSON.parse(manifestText);
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
-  assert.ok(manifest.host_permissions.includes("https://studio.example.org/*"));
+  assert.ok(!manifest.host_permissions.includes("https://studio.example.org/*"));
   assert.ok(manifest.host_permissions.includes("https://creator.xiaohongshu.com/*"));
   assert.ok(manifest.host_permissions.includes("https://creator.douyin.com/*"));
   assert.deepEqual(manifest.content_scripts.map((item: { js: string[] }) => item.js), [

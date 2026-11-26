@@ -1,7 +1,7 @@
 import { execFile, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { access, lstat, mkdir, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
-import { constants } from "node:fs";
+import { constants, existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve, sep } from "node:path";
 import { promisify } from "node:util";
@@ -10,8 +10,23 @@ import { createJsonRepository } from "./json-repository";
 const exec = promisify(execFile);
 const worker = join(process.cwd(), "scripts/video-narration-worker.py");
 const root = () => process.env.YINGZAO_NARRATION_PATH ? resolve(/* turbopackIgnore: true */ process.env.YINGZAO_NARRATION_PATH) : join(process.cwd(), ".runtime/video-narration");
-const qwenRoot = () => process.env.YINGZAO_QWEN_ROOT ? resolve(/* turbopackIgnore: true */ process.env.YINGZAO_QWEN_ROOT) : join(homedir(), "Documents/AI/qwen3");
-const python = () => join(qwenRoot(), ".venv-service/bin/python");
+export function configuredQwenRoot() {
+  const configured = process.env.YINGZAO_QWEN_ROOT?.trim();
+  if (configured) return resolve(/* turbopackIgnore: true */ configured);
+
+  // Existing private installations relied on this default before the public release.
+  if (existsSync(join(process.cwd(), ".private-build.json"))) {
+    return join(homedir(), "Documents/AI/qwen3");
+  }
+}
+
+function requireQwenRoot() {
+  const directory = configuredQwenRoot();
+  if (!directory) throw new NarrationError("Qwen 配音未连接", 503);
+  return directory;
+}
+
+const python = (directory: string) => join(directory, ".venv-service/bin/python");
 export type NarrationProfile = { name: string; label?: string; available?: boolean; error?: string; model: string; speaker: string; instruction: string; speakers?: string[]; temperature: number; top_k: number; repetition_penalty: number; pause_between_sentences_ms: number };
 export type NarrationJob = { id: string; mode: "full_track" | "scenes"; model?: string; profile: string; referenceName?: string; referenceDuration?: number; speaker?: string; instruction?: string; status: "queued" | "running" | "succeeded" | "failed"; createdAt: string; finishedAt?: string; pid: number; error?: string; files: string[]; duration?: number };
 type NarrationVoiceOverrides = { speaker?: string; instruction?: string };
@@ -56,10 +71,10 @@ export function applyNarrationVoice(profile: NarrationProfile, overrides: Narrat
   return { ...profile, speaker, instruction: profile.model === "1.7b" ? overrides.instruction ?? profile.instruction : "" };
 }
 
-export async function narrationProfiles(): Promise<NarrationProfile[]> {
+export async function narrationProfiles(directory = requireQwenRoot()): Promise<NarrationProfile[]> {
   try {
-    await Promise.all([access(python(), constants.X_OK), access(join(qwenRoot(), ".venv-mlx/bin/python"), constants.X_OK)]);
-    const { stdout } = await exec(python(), [worker, "--qwen-root", qwenRoot()], { cwd: qwenRoot(), timeout: 15000, maxBuffer: 1024 * 1024 });
+    await Promise.all([access(python(directory), constants.X_OK), access(join(directory, ".venv-mlx/bin/python"), constants.X_OK)]);
+    const { stdout } = await exec(python(directory), [worker, "--qwen-root", directory], { cwd: directory, timeout: 15000, maxBuffer: 1024 * 1024 });
     const profiles = JSON.parse(stdout) as NarrationProfile[];
     if (!Array.isArray(profiles) || !profiles.length) throw new Error("没有配音预设");
     return profiles;
@@ -107,7 +122,8 @@ export async function createNarrationJob(value: unknown, reference?: { file: Fil
   if (creating) throw new NarrationError("正在提交配音任务，请稍候", 409);
   creating = true;
   try {
-    const [profiles, jobs] = await Promise.all([narrationProfiles(), listNarrationJobs()]);
+    const directory = requireQwenRoot();
+    const [profiles, jobs] = await Promise.all([narrationProfiles(directory), listNarrationJobs()]);
     if (jobs.some((job) => job.status === "running" || job.status === "queued")) throw new NarrationError("已有配音任务正在运行，请完成后再生成", 409);
     const selectedProfile = profiles.find((item) => item.name === input.profile);
     if (!selectedProfile) throw new NarrationError("配音预设不存在，请刷新页面");
@@ -134,7 +150,7 @@ export async function createNarrationJob(value: unknown, reference?: { file: Fil
       await writeFile(join(dir, "reference.wav"), referenceBytes);
       await writeFile(join(dir, "reference.txt"), reference.text.trim());
     }
-    const child = spawn(python(), [worker, "--qwen-root", qwenRoot(), "--job-dir", dir], { cwd: qwenRoot(), detached: true, stdio: "ignore" });
+    const child = spawn(python(directory), [worker, "--qwen-root", directory, "--job-dir", dir], { cwd: directory, detached: true, stdio: "ignore" });
     try { await new Promise<void>((resolveSpawn, reject) => { child.once("spawn", resolveSpawn); child.once("error", reject); }); }
     catch {
       await writeFile(join(dir, "job.json"), JSON.stringify({ ...job, status: "failed", error: "无法启动 Qwen 配音进程" }));

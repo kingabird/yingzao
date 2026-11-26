@@ -7,6 +7,18 @@ Object.defineProperty(globalThis, "self", { configurable: true, value: window })
 const originalFetch = globalThis.fetch;
 afterEach(() => { cleanup(); globalThis.fetch = originalFetch; window.localStorage.clear(); });
 
+test("disconnected narration lets the user draft but keeps generation disabled", async () => {
+  globalThis.fetch = async () => Response.json({ available: false, jobs: [], profiles: [], error: "Qwen 配音未连接" });
+  render(<NarrationWorkspace />);
+
+  await screen.findByText("Qwen 配音未连接");
+  fireEvent.change(screen.getByLabelText("口播正文"), { target: { value: "待配音文稿" } });
+
+  assert.equal((screen.getByLabelText("口播正文") as HTMLTextAreaElement).value, "待配音文稿");
+  assert.equal((screen.getByRole("button", { name: "生成配音" }) as HTMLButtonElement).disabled, true);
+  assert.ok(screen.getByText("还没有配音记录。"));
+});
+
 test("voice and tone are submitted, restored with the draft, and reset to the selected preset", async () => {
   window.localStorage.clear();
   const requests: Record<string, unknown>[] = [];

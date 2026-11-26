@@ -1,4 +1,6 @@
-const localBases = new Set(["http://127.0.0.1:3000", "http://localhost:3000", "https://studio.example.org"]);
+import { LOCAL_SERVICE_BASES } from "./service-target.mjs";
+
+const localBases = new Set(LOCAL_SERVICE_BASES);
 
 // Called only after the worker checks the sender's platform and active tab.
 export async function readPublicationImage(session, imageId, fetcher = fetch) {

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, readFile, rename, rm, symlink, realpath, access } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { applyNarrationVoice, deleteNarrationJob, getNarrationJob, narrationFile, normalizeNarrationInput, type NarrationProfile } from "./video-narration";
-import { POST } from "../app/api/tools/video-narration/route";
+import { GET, POST } from "../app/api/tools/video-narration/route";
+import { trustedJsonRequest } from "./test-request";
 import { GET as getReferences, POST as uploadReference, PATCH as chooseReference } from "../app/api/tools/video-narration/reference/route";
 import { DELETE } from "../app/api/tools/video-narration/[id]/route";
 
@@ -16,6 +18,26 @@ test("narration accepts plain text and validates scene structure without silentl
     assert.throws(() => normalizeNarrationInput({ ...input, text }));
   }
   assert.throws(() => normalizeNarrationInput({ text: "### 镜头 1\n正文", mode: "full_track", profile: "demo" }));
+});
+
+test("the unconfigured public build reports disconnected and creates no narration job", { skip: existsSync(".private-build.json") }, async (context) => {
+  const directory = await mkdtemp(join(tmpdir(), "narration-disconnected-"));
+  const previousRoot = process.env.YINGZAO_QWEN_ROOT;
+  const previousStorage = process.env.YINGZAO_NARRATION_PATH;
+  delete process.env.YINGZAO_QWEN_ROOT;
+  process.env.YINGZAO_NARRATION_PATH = join(directory, "jobs");
+  context.after(async () => {
+    if (previousRoot === undefined) delete process.env.YINGZAO_QWEN_ROOT; else process.env.YINGZAO_QWEN_ROOT = previousRoot;
+    if (previousStorage === undefined) delete process.env.YINGZAO_NARRATION_PATH; else process.env.YINGZAO_NARRATION_PATH = previousStorage;
+    await rm(directory, { recursive: true, force: true });
+  });
+
+  const state = await GET();
+  assert.deepEqual(await state.json(), { available: false, profiles: [], jobs: [], error: "Qwen 配音未连接" });
+  const response = await POST(trustedJsonRequest("/api/tools/video-narration", "POST", { text: "你好", mode: "full_track", profile: "demo" }));
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "Qwen 配音未连接" });
+  assert.equal(existsSync(join(directory, "jobs")), false);
 });
 
 test("generation rejects foreign origins before starting any process", async () => {

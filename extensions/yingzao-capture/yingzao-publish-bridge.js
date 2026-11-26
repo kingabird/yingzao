@@ -1,7 +1,7 @@
 (() => {
   if (globalThis.__yingzaoXiaohongshuBridgeInstalled) return;
   globalThis.__yingzaoXiaohongshuBridgeInstalled = true;
-  const allowedOrigins = new Set(["http://127.0.0.1:3000", "http://localhost:3000", "https://studio.example.org"]);
+  const allowedOrigins = new Set(["http://127.0.0.1:3000", "http://localhost:3000"]);
 
   window.addEventListener("message", (event) => {
     if (event.source !== window || event.origin !== window.location.origin || !allowedOrigins.has(event.origin)) return;

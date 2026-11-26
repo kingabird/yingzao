@@ -1,6 +1,6 @@
 # Qwen 文字转语音
 
-- 入口为 `/tools/video-narration`，复用 Qwen3 的 `video_narration` 包与 MLX 运行环境。`YINGZAO_QWEN_ROOT` 可指定 Qwen3 仓库位置，默认 `~/Documents/AI/qwen3`。
+- 入口为 `/tools/video-narration`。公开本机版首发默认显示「未连接」，保留已存在的生成记录。以下工作流适用于已接入 Qwen3 的环境；公开版默认留空 `YINGZAO_QWEN_ROOT`。
 - 工具读取 `config/narration-profiles.yaml` 中现有预设；不修改 Qwen 配置。每次生成快照化所选预设、文稿和 `narration.yaml`，避免运行中预设变化。
 - 音色选项读取当前缓存模型配置的 `talker_config.spk_id`，未找到配置时仅提供预设音色。用户可覆盖本次音色与语气，清空语气代表自然朗读，省略则继承预设；覆盖值写入独立任务快照，并在生成记录中显示。全文与分镜共用此快照，0.6B 不接受非空语气覆盖。切换或恢复预设重置两项覆盖，页面草稿保留手动调整。
 - 全文模式接受纯口播正文；分镜模式接受以 `### 镜头 N` 开头的文稿，编号唯一、正文非空，不丢弃标题前的内容。

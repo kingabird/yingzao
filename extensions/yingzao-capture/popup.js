@@ -1,11 +1,9 @@
-import { SERVICE_TARGET_KEY, normalizeServiceTarget, serviceBases, sessionForTarget } from "./service-target.mjs";
+import { LOCAL_SERVICE_BASES, localCaptureSession } from "./service-target.mjs";
 import { ASSISTANT_FEATURE_KEY, normalizeAssistantFeature } from "./assistant-mode.mjs";
 import { actionBehaviorForDisplayMode, DISPLAY_MODE_KEY } from "./display-mode.mjs";
 import { mediaItemKey, nextImageLimit, reducePopupDownloads, visibleMedia } from "./popup-state.mjs";
 import { emptyVideoMessage, mergeInspectedVideoGroups, previewSource, qualityLabel } from "./popup-video-state.mjs";
 
-let serviceTarget = "local";
-let BASES = serviceBases(serviceTarget);
 let session;
 let downloads = {};
 let browserDownloads = {};
@@ -15,7 +13,7 @@ let featureMode = "prompt";
 const selections = new Map();
 const firstFramePlayers = new Map();
 
-const elements = Object.fromEntries(["service-target","prompt-text","capture-state","source-link","notice","image-count","images","show-more-images","video-count","videos","video-title","enable-video","show-more","open-yingzao","switch-surface","save-capture","prompt-section","image-section","action-bar"].map((id) => [id, document.getElementById(id)]));
+const elements = Object.fromEntries(["prompt-text","capture-state","source-link","notice","image-count","images","show-more-images","video-count","videos","video-title","enable-video","show-more","open-yingzao","switch-surface","save-capture","prompt-section","image-section","action-bar"].map((id) => [id, document.getElementById(id)]));
 const surface = document.body.dataset.surface === "sidepanel" ? "sidepanel" : "popup";
 
 async function applyActionDisplayMode(mode) {
@@ -26,7 +24,7 @@ async function applyActionDisplayMode(mode) {
 
 async function api(path, options = {}) {
   let lastError;
-  for (const base of BASES) {
+  for (const base of LOCAL_SERVICE_BASES) {
     try {
       const response = await fetch(`${base}${path}`, { ...options, credentials: "include" });
       const body = response.status === 204 ? {} : await response.json().catch(() => ({}));
@@ -121,7 +119,7 @@ function attachPreview(key, variant, video, button, { autoplay = true, muted = f
   }
   stopPreview();
   const state = previewSource(variant, downloads[key]);
-  const url = state.mode === "local" ? `${BASES[0]}${state.url}` : state.url;
+  const url = state.mode === "local" ? `${LOCAL_SERVICE_BASES[0]}${state.url}` : state.url;
   const primed = firstFramePlayers.get(video);
   if (primed?.key === key && primed.state.mode === state.mode) {
     firstFramePlayers.delete(video);
@@ -207,7 +205,7 @@ async function downloadToComputer(key, descriptor) {
     }
     if (!job || (job.status !== "ready" && job.status !== "failed")) throw new Error("等待视频处理超时");
     if (job.status === "failed") throw new Error(job.error || "视频处理失败");
-    const downloadId = await chrome.downloads.download({ url: `${BASES[0]}/api/media/downloads/${created.jobId}/file`, filename: job.fileName, saveAs: false });
+    const downloadId = await chrome.downloads.download({ url: `${LOCAL_SERVICE_BASES[0]}/api/media/downloads/${created.jobId}/file`, filename: job.fileName, saveAs: false });
     browserDownloads = { ...browserDownloads, [key]: { status: "downloading", downloadId, error: "" } };
   } catch (error) {
     browserDownloads = { ...browserDownloads, [key]: { status: "failed", error: error instanceof Error ? error.message : "视频下载失败" } };
@@ -217,7 +215,6 @@ async function downloadToComputer(key, descriptor) {
 }
 
 function renderSaveControl() {
-  elements["service-target"].disabled = Boolean(savePromise) || Object.values(downloads).some(state => state.status === "downloading") || Object.values(browserDownloads).some(state => state.status === "preparing" || state.status === "downloading");
   const saved = Boolean(session?.capture?.id);
   elements["save-capture"].disabled = saved || Boolean(savePromise) || !session?.rawText;
   elements["save-capture"].textContent = saved ? "已保存" : savePromise ? "保存中…" : "保存";
@@ -290,7 +287,7 @@ function videoCard(group, index) {
     if (activePreview?.video === video) return;
     releaseFirstFramePlayer(video, { clearVideo: true });
     const source = previewSource(selected, downloads[mediaItemKey("video", selected.url)]);
-    const url = source.mode === "local" ? `${BASES[0]}${source.url}` : source.url;
+    const url = source.mode === "local" ? `${LOCAL_SERVICE_BASES[0]}${source.url}` : source.url;
     video.dataset.firstFrameUrl = url;
     const pauseOnFirstFrame = () => {
       video.play().then(() => {
@@ -377,18 +374,7 @@ async function inspectVideos() {
   } catch {}
 }
 
-elements["service-target"].addEventListener("change", async () => {
-  serviceTarget = normalizeServiceTarget(elements["service-target"].value);
-  BASES = serviceBases(serviceTarget);
-  releaseAllFirstFramePlayers();
-  stopPreview();
-  downloads = {}; browserDownloads = {};
-  session = sessionForTarget(session, serviceTarget);
-  await chrome.storage.session.set({ activePopupSession: session });
-  await chrome.storage.local.set({ [SERVICE_TARGET_KEY]: serviceTarget });
-  render();
-});
-elements["open-yingzao"].addEventListener("click", () => chrome.tabs.create({ url: session?.capture?.promptId ? `${BASES[0]}/prompts/${session.capture.promptId}` : `${BASES[0]}/prompts/inbox` }));
+elements["open-yingzao"].addEventListener("click", () => chrome.tabs.create({ url: session?.capture?.promptId ? `${LOCAL_SERVICE_BASES[0]}/prompts/${session.capture.promptId}` : `${LOCAL_SERVICE_BASES[0]}/prompts/inbox` }));
 elements["save-capture"].addEventListener("click", () => ensureCaptureSaved().catch((error) => { session.error = error instanceof Error ? error.message : "保存失败"; render(); }));
 elements["switch-surface"].addEventListener("click", async () => {
   const target = surface === "popup" ? "sidepanel" : "popup";
@@ -421,12 +407,8 @@ elements["enable-video"].addEventListener("click", async () => {
   if (granted) { await chrome.runtime.sendMessage({ type: "enable-media-observation" }); elements["enable-video"].hidden = true; }
 });
 
-const [stored, storedFeature] = await Promise.all([chrome.storage.session.get("activePopupSession"), chrome.storage.local.get([ASSISTANT_FEATURE_KEY, SERVICE_TARGET_KEY])]);
-serviceTarget = normalizeServiceTarget(storedFeature[SERVICE_TARGET_KEY]);
-BASES = serviceBases(serviceTarget);
-elements["service-target"].value = serviceTarget;
-session = stored.activePopupSession || { images: [], videoGroups: [], rawText: "", error: "还没有网页采集记录" };
-session = sessionForTarget(session, serviceTarget);
+const [stored, storedFeature] = await Promise.all([chrome.storage.session.get("activePopupSession"), chrome.storage.local.get(ASSISTANT_FEATURE_KEY)]);
+session = localCaptureSession(stored.activePopupSession) || { images: [], videoGroups: [], rawText: "", error: "还没有网页采集记录" };
 await chrome.storage.session.set({ activePopupSession: session });
 featureMode = normalizeAssistantFeature(storedFeature[ASSISTANT_FEATURE_KEY]);
 chrome.downloads.onChanged.addListener((delta) => {
@@ -439,19 +421,6 @@ chrome.downloads.onChanged.addListener((delta) => {
   renderSaveControl();
 });
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === "local" && changes[SERVICE_TARGET_KEY]) {
-    const nextTarget = normalizeServiceTarget(changes[SERVICE_TARGET_KEY].newValue);
-    if (nextTarget !== serviceTarget) {
-      serviceTarget = nextTarget;
-      BASES = serviceBases(serviceTarget);
-      elements["service-target"].value = serviceTarget;
-      session = sessionForTarget(session, serviceTarget);
-      downloads = {}; browserDownloads = {};
-      render();
-      void chrome.storage.session.set({ activePopupSession: session });
-    }
-    return;
-  }
   if (areaName === "local" && changes[ASSISTANT_FEATURE_KEY]) {
     featureMode = normalizeAssistantFeature(changes[ASSISTANT_FEATURE_KEY].newValue);
     render();
@@ -460,7 +429,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== "session" || !changes.activePopupSession?.newValue) return;
   const next = changes.activePopupSession.newValue;
   if (next.rawText !== session?.rawText || next.sourceUrl !== session?.sourceUrl) downloads = {};
-  session = sessionForTarget(next, serviceTarget);
+  session = localCaptureSession(next);
   render();
   void inspectVideos();
 });

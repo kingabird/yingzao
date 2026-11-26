@@ -1,4 +1,6 @@
-const LOCAL_BASES = new Set(["http://127.0.0.1:3000", "http://localhost:3000", "https://studio.example.org"]);
+import { LOCAL_SERVICE_BASES } from "./service-target.mjs";
+
+const LOCAL_BASES = new Set(LOCAL_SERVICE_BASES);
 const SAFE_ID = /^[A-Za-z0-9_-]+$/;
 
 export function buildDouyinPublishUrl() {

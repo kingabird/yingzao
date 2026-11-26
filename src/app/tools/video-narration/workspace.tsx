@@ -183,7 +183,7 @@ export default function NarrationWorkspace() {
       <aside className={`${styles.panel} ${styles.records}`} aria-label="生成记录">
         <div className={styles.sectionHead}><h2>生成记录 <span className={styles.recordCount}>{jobs.length}</span></h2><button ref={refreshButton} type="button" className={styles.refreshButton} onClick={refresh} disabled={checking} aria-label={checking ? "正在刷新记录" : "刷新记录"} title="刷新记录与服务状态"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" /><path d="M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1" /></svg></button></div>
         <p className={styles.serviceStatus} data-ready={service?.available} role="status">{!service ? "正在检查 Qwen…" : service.available ? "Qwen 已就绪" : service.error}</p>
-        {service && !jobs.length && <p className={styles.hint}>还没有音轨。填写文稿后，点击“生成配音”开始试听。</p>}
+        {service && !jobs.length && <p className={styles.hint}>{service.available ? "还没有音轨。填写文稿后，点击“生成配音”开始试听。" : "还没有配音记录。"}</p>}
         <div className={styles.jobs}>{jobs.map((job) => <NarrationRecord key={job.id} job={job} onDelete={(target, trigger) => { deleteReturnFocus.current = trigger; setDeleteError(""); setDeleteTarget(target); }} />)}</div>
       </aside>
     </div>

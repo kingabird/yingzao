@@ -1,4 +1,4 @@
-import { SERVICE_TARGET_KEY, normalizeServiceTarget, serviceBases } from "./service-target.mjs";
+import { LOCAL_SERVICE_BASES, localCaptureSession } from "./service-target.mjs";
 import { buildSelectionCapture, selectionTextWithLineBreaks } from "./capture-payload.mjs";
 import { applySelectionToSession } from "./capture-session.mjs";
 import { ASSISTANT_FEATURE_KEY } from "./assistant-mode.mjs";
@@ -115,9 +115,9 @@ function setBadge(text, color) {
   if (text === "✓") setTimeout(() => chrome.action.setBadgeText({ text: "" }), 1800);
 }
 
-async function postCapture(capture, target = "local") {
+async function postCapture(capture) {
   let lastError;
-  for (const base of serviceBases(target)) {
+  for (const base of LOCAL_SERVICE_BASES) {
     const endpoint = `${base}/api/captures`;
     try {
       const response = await fetch(endpoint, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify(capture) });
@@ -231,7 +231,6 @@ async function captureSelectionWithMedia(info, tab, requestedMode = activeDispla
   }
   const observed = tab?.id ? await observedForTab(tab.id) : [];
   const session = {
-    serviceTarget: normalizeServiceTarget((await chrome.storage.local.get(SERVICE_TARGET_KEY))[SERVICE_TARGET_KEY]),
     tabId: tab?.id,
     rawText: payload.rawText,
     sourceUrl: payload.sourceUrl,
@@ -267,7 +266,6 @@ async function openVideoDownloadWithMedia(info, tab, requestedMode = activeDispl
       ? [{ url: explicitUrl, kind: "direct" }]
       : [];
   const session = {
-    serviceTarget: normalizeServiceTarget((await chrome.storage.local.get(SERVICE_TARGET_KEY))[SERVICE_TARGET_KEY]),
     tabId: tab?.id,
     rawText: "",
     sourceUrl: info?.pageUrl || tab?.url || "",
@@ -311,10 +309,10 @@ async function installSelectionWatcher(tabId) {
 
 async function saveActiveSession() {
   const stored = await chrome.storage.session.get(ACTIVE_SESSION_KEY);
-  const session = stored[ACTIVE_SESSION_KEY];
+  const session = localCaptureSession(stored[ACTIVE_SESSION_KEY]);
   if (session?.capture?.id) return session.capture;
   if (!session?.pendingCapture?.rawText) throw new Error("没有可保存的提示词");
-  const capture = await postCapture(session.pendingCapture, session.serviceTarget);
+  const capture = await postCapture(session.pendingCapture);
   setBadge("✓", "#2f9d80");
   const updated = { ...session, capture, pendingCapture: undefined, error: "" };
   await chrome.storage.session.set({ [ACTIVE_SESSION_KEY]: updated });
