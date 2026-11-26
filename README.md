@@ -6,18 +6,23 @@
 
 ## 当前能力
 
-| 模块 | 路由 | 当前状态 |
-| --- | --- | --- |
-| 首页 | `/` | 跨模块总览、最近内容、继续处理和快捷入口 |
-| 视频 | `/videos`、`/videos/[id]` | 项目列表与三栏专注工作区；工作区不显示一级导航 |
-| 文章 | `/wechat` | 文章编辑、图文轮播、图片归档与发布页填充；平台提交由用户确认 |
-| 提示词 | `/prompts`、`/prompts/inbox`、`/prompts/[id]` | 本地资料库、网页文字与媒体采集、Codex 一键整理入库、正文搜索、筛选、新建、编辑、版本记录与图片生成/归档；组合器位于 `/prompts/combinations` |
-| AI 工具 | `/tools`、`/tools/video-narration` | 文字转语音显示「未连接」，首发默认不配置 Qwen |
-| 动作 | `/poses` | 动作档案、版本对比、逐图审片、主要参考、提示词复用和发布准备 |
-| 数字资产 | `/digital-assets` | 人物、服饰、产品与建筑档案、参考图、穿搭套组及项目关联 |
-| 选题雷达 | `/topic-radar` | 检索结果、来源依据、候选简报及反馈记录 |
-| 系统 | `/system` | 任务、服务和设置入口；真实状态检测尚未接入 |
-| 每周回顾 | `/weekly-reviews`、`/weekly-reviews/[week]` | 只读展示 Codex 自动任务写入的本地 Markdown |
+<table>
+  <thead>
+    <tr><th width="120" nowrap>模块</th><th width="250" nowrap>路由</th><th>当前状态</th></tr>
+  </thead>
+  <tbody>
+    <tr><td nowrap>首页</td><td nowrap><code>/</code></td><td>跨模块总览、最近内容、继续处理和快捷入口</td></tr>
+    <tr><td nowrap>视频</td><td nowrap><code>/videos</code><br><code>/videos/[id]</code></td><td>项目列表与三栏专注工作区；工作区不显示一级导航</td></tr>
+    <tr><td nowrap>文章</td><td nowrap><code>/wechat</code></td><td>文章编辑、图文轮播、图片归档与发布页填充；平台提交由用户确认</td></tr>
+    <tr><td nowrap>提示词</td><td nowrap><code>/prompts</code><br><code>/prompts/inbox</code><br><code>/prompts/[id]</code><br><code>/prompts/combinations</code></td><td>本地资料库、网页文字与媒体采集、Codex 一键整理入库、正文搜索、筛选、新建、编辑、版本记录与图片生成/归档、提示词组合</td></tr>
+    <tr><td nowrap>AI 工具</td><td nowrap><code>/tools</code><br><code>/tools/video-narration</code></td><td>文字转语音显示「未连接」，首发默认不配置 Qwen</td></tr>
+    <tr><td nowrap>动作</td><td nowrap><code>/poses</code></td><td>动作档案、版本对比、逐图审片、主要参考、提示词复用和发布准备</td></tr>
+    <tr><td nowrap>数字资产</td><td nowrap><code>/digital-assets</code></td><td>人物、服饰、产品与建筑档案、参考图、穿搭套组及项目关联</td></tr>
+    <tr><td nowrap>选题雷达</td><td nowrap><code>/topic-radar</code></td><td>检索结果、来源依据、候选简报及反馈记录</td></tr>
+    <tr><td nowrap>系统</td><td nowrap><code>/system</code></td><td>任务、服务和设置入口；真实状态检测尚未接入</td></tr>
+    <tr><td nowrap>每周回顾</td><td nowrap><code>/weekly-reviews</code><br><code>/weekly-reviews/[week]</code></td><td>只读展示 Codex 自动任务写入的本地 Markdown</td></tr>
+  </tbody>
+</table>
 
 页面不得把演示数据描述为实时任务或在线服务。已有模块按自己的任务契约接入 Codex 或模型服务；系统页尚未提供统一任务执行器和实时服务监控。发布准备、平台填充、用户提交及公开可见是不同状态；当前未接入微信公众号授权直发。
 
