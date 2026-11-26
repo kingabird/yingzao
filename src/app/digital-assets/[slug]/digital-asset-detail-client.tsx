@@ -13,7 +13,7 @@ import type { PoseAsset } from "@/lib/pose-assets";
 import ImagePreviewDialog from "../../components/image-preview-dialog";
 import DigitalAssetLinkDialog from "../digital-asset-link-dialog";
 import DigitalAssetProfileDialog from "../digital-asset-profile-dialog";
-import { DigitalAssetReferenceDeleteDialog } from "../digital-asset-reference-dialogs";
+import { DigitalAssetDeletionUsages, DigitalAssetReferenceDeleteDialog, useDigitalAssetDeletion } from "../digital-asset-reference-dialogs";
 import DigitalAssetReferenceUploadDialog from "../digital-asset-reference-upload-dialog";
 import DigitalAssetCodexDialog from "../digital-asset-codex-dialog";
 import DigitalAssetReferenceGrid, { type ReferenceGridActions } from "../digital-asset-reference-grid";
@@ -39,6 +39,7 @@ export default function DigitalAssetDetailClient({ initialAsset, outfits, projec
   const [openingFolder, setOpeningFolder] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const deletion = useDigitalAssetDeletion(asset, setError);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileTriggerRef = useRef<HTMLElement>(null);
   const [actionsOpen, setActionsOpen] = useState(false);
@@ -276,6 +277,9 @@ export default function DigitalAssetDetailClient({ initialAsset, outfits, projec
   };
   const heroProfileFields = profileFieldsFor(asset.kind).map((field) => ({ ...field, value: asset.profile[field.key]?.trim() || "" })).filter((field) => field.value);
   const heroProfileCount = heroProfileFields.length + (asset.aliases.length ? 1 : 0) + (asset.tags.length ? 1 : 0);
+  if (deletion.cleanupPending) {
+    return <div className="asset-deletion-usages" role="alert"><p>资产档案已删除，部分暂存参考图清理失败。</p><Link href="/digital-assets">返回数字资产</Link></div>;
+  }
   return (
     <>
       <header className="asset-detail-hero" data-kind={asset.kind}>
@@ -300,12 +304,19 @@ export default function DigitalAssetDetailClient({ initialAsset, outfits, projec
             <button className="asset-profile-edit-trigger" onClick={() => { setActionsOpen(false); profileTriggerRef.current = actionsTriggerRef.current; setProfileOpen(true); }} role="menuitem" type="button"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="m14.7 5.3 4 4M4 20l3.6-.8L19.4 7.4a1.4 1.4 0 0 0 0-2l-.8-.8a1.4 1.4 0 0 0-2 0L4.8 16.4 4 20Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" /></svg><span>编辑档案</span></button>
             <LocalOnly><button className="asset-folder-open-trigger" disabled={openingFolder} onClick={() => { setActionsOpen(false); void openAssetFolder(); }} role="menuitem" type="button"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M3.5 7.5h6l1.8 2h9.2v8.8a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.5Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" /><path d="M12 13.5h5m-2.5-2.5v5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" /></svg><span>{openingFolder ? "打开中…" : "打开文件夹"}</span></button></LocalOnly>
             <button disabled={statusSaving} onClick={() => { const trigger = actionsTriggerRef.current; if (!trigger) return; setActionsOpen(false); requestArchiveChange(trigger); }} role="menuitem" type="button">{statusSaving ? "处理中…" : asset.status === "active" ? "归档资产" : "恢复使用"}</button>
+            <button className="asset-delete-trigger" disabled={deletion.checking || saving || statusSaving || referenceUploading || referenceDeleting || Boolean(referenceSavingId)} onClick={() => {
+              setActionsOpen(false);
+              actionsTriggerRef.current?.focus();
+              setMessage("");
+              void deletion.check();
+            }} role="menuitem" type="button">{deletion.checking ? "检查引用中…" : "永久删除资产"}</button>
           </div> : null}
         </div>
       </header>
 
       <div aria-live="polite" className="asset-feedback">{message ? <p data-state="success">{message}</p> : null}{error ? <p data-state="error" role="alert">{error}</p> : null}</div>
 
+      <DigitalAssetDeletionUsages usages={deletion.usages} targets={{ project: projects, "video-project": videoProjects, prompt: prompts }} />
       <div className="asset-detail-layout">
         <div className="asset-detail-main">
           <section className="asset-detail-panel"><header><div><p className="eyebrow">REFERENCE SET</p><h2>参考图</h2></div><div className="asset-reference-heading-actions"><span>{asset.references.length} 张</span>{asset.kind === "character" ? <LocalOnly><button className="asset-reference-codex-trigger" disabled={!asset.references.length || asset.status === "archived"} onClick={() => setCodexDialogOpen(true)} ref={codexDialogTriggerRef} type="button"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M5 12h12m-4.5-4.5L17 12l-4.5 4.5M4 4.5h16v15H4z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" /></svg><span>人物生成</span></button></LocalOnly> : null}<button className="asset-reference-upload-trigger" onClick={(event) => { uploadReturnFocusRef.current = event.currentTarget; setUploadInitialRole(referenceFilter === "all" ? "other" : referenceFilter); setUploadOutfitGroupId(""); setReferenceUploadOpen(true); }} ref={referenceUploadTriggerRef} type="button"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" /></svg><span>上传图片</span></button></div></header>
@@ -330,6 +341,16 @@ export default function DigitalAssetDetailClient({ initialAsset, outfits, projec
       {referenceUploadOpen ? <DigitalAssetReferenceUploadDialog initialRole={uploadInitialRole} initialOutfitGroupId={uploadOutfitGroupId} kind={asset.kind} outfitGroups={asset.outfitGroups} outfits={outfits.map((outfit) => ({ id: outfit.id, name: outfit.name }))} onClose={() => setReferenceUploadOpen(false)} onUpload={uploadReferences} open pending={referenceUploading} returnFocusRef={uploadReturnFocusRef} /> : null}
       {codexDialogOpen ? <DigitalAssetCodexDialog asset={asset} onClose={() => setCodexDialogOpen(false)} onSent={(nextMessage) => { setMessage(nextMessage); setError(""); }} open outfits={outfits} poses={poses} returnFocusRef={codexDialogTriggerRef} /> : null}
       <DigitalAssetLinkDialog asset={asset} linkNote={linkNote} linkReferenceIds={linkReferenceIds} linkRole={linkRole} linkTargetId={linkTargetId} linkType={linkType} onChangeNote={setLinkNote} onChangeRole={setLinkRole} onChangeTarget={(targetId) => changeLinkTarget(linkType, targetId)} onChangeType={changeLinkType} onClearReferences={() => setLinkReferenceIds([])} onClose={() => setLinkDialogOpen(false)} onSelectAllReferences={() => setLinkReferenceIds(asset.references.map((reference) => reference.id))} onSubmit={saveLink} onToggleReference={toggleLinkReference} open={linkDialogOpen} returnFocusRef={linkDialogTriggerRef} saving={saving} targetOptions={targetOptions} />
+      <ConfirmationDialog
+        confirmLabel="永久删除"
+        description="将永久删除资产档案及库内参考图副本。来源文件和已保存的项目快照会保留。"
+        onCancel={deletion.cancel}
+        onConfirm={() => { void deletion.confirm(); }}
+        open={deletion.confirmationOpen}
+        pending={deletion.pending}
+        returnFocusRef={actionsTriggerRef}
+        title={"永久删除“" + asset.name + "”？"}
+      />
       <ConfirmationDialog confirmLabel="归档资产" description="归档后会保留资产档案、参考图、修订记录和既有项目或提示词关联，但会阻止新的关联与生成上下文；恢复使用后可再次复用。" mode="neutral" onCancel={() => setArchiveConfirmationOpen(false)} onConfirm={() => { void updateArchiveStatus(true); }} open={archiveConfirmationOpen} pending={statusSaving} pendingLabel="归档中…" returnFocusRef={archiveTriggerRef} title={`归档“${asset.name}”？`} />
     </>
   );

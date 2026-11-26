@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
-import { basename, dirname } from "node:path";
+import { lstat, mkdir, realpath, rename, rm, writeFile } from "node:fs/promises";
+import { basename, dirname, join } from "node:path";
 import { canonicalReferenceCategory } from "./digital-asset-schema";
 import { createMediaStorageKey, mediaRootPath, resolveMediaStorageKey } from "./media-storage";
 import { paths, repository, readStore } from "./digital-asset-repository";
@@ -161,6 +161,42 @@ export async function removeDigitalAssetReference(id: string, referenceId: strin
     if (fileStaged) await rm(stagedPath, { force: true }).catch(() => undefined);
     return updated;
   });
+}
+
+
+function ignoreMissing(error: NodeJS.ErrnoException) {
+  if (error.code !== "ENOENT") throw error;
+}
+
+export async function removeDigitalAssetMedia(asset: DigitalAsset, mediaRoot: string, commit: () => Promise<void>) {
+  if (asset.id !== asset.id.trim()) throw new DigitalAssetValidationError("资产编号无效");
+  const files = new Set(asset.references.map((reference) => digitalAssetReferencePath(asset.id, reference, mediaRoot)));
+  const staged: Array<{ file: string; pending: string }> = [];
+
+  try {
+    for (const file of files) {
+      const info = await lstat(file).catch(ignoreMissing);
+      if (!info) continue;
+      const parent = await realpath(dirname(file));
+      if (parent !== join(await realpath(mediaRoot), "digital-assets", asset.id) || !info.isFile()) {
+        throw new DigitalAssetValidationError("参考图路径不是资产库内的常规文件");
+      }
+      const pending = file + "." + randomUUID() + ".deleting";
+      await rename(file, pending);
+      staged.push({ file, pending });
+    }
+    await commit();
+  } catch (error) {
+    const restored = await Promise.allSettled(staged.map(({ file, pending }) => rename(pending, file)));
+    const failures = restored.flatMap((result) => result.status === "rejected" ? [result.reason] : []);
+    if (failures.length) throw new AggregateError([error, ...failures], "无法恢复已暂存的参考图");
+    throw error;
+  }
+
+  const cleanup = await Promise.allSettled(staged.map(({ pending }) => rm(pending, { force: true })));
+  const failures = cleanup.flatMap((result) => result.status === "rejected" ? [result.reason] : []);
+  if (failures.length) console.error("数字资产已删除，部分暂存的参考图清理失败", ...failures);
+  return failures.length > 0;
 }
 
 export function digitalAssetReferencePath(assetId: string, reference: Pick<DigitalAssetReference, "fileName">, mediaRoot = mediaRootPath()) {

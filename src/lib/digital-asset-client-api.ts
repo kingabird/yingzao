@@ -1,10 +1,23 @@
 import { requestJson } from "./api-client";
+import type { DigitalAssetUsage } from "./digital-assets";
 import type { DigitalAsset, DigitalAssetInput, DigitalAssetLinkInput, DigitalAssetOutfitGroupInput, DigitalAssetReference } from "./digital-asset-types";
 import type { DigitalAssetSourceRequest } from "./digital-asset-api";
 
 const assetPath = (id: string) => `/api/digital-assets/${encodeURIComponent(id)}`;
 function mutate(path: string, method: string, body: unknown, fallbackMessage: string, fetcher: typeof fetch) {
   return requestJson<DigitalAsset>(path, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) }, { fallbackMessage, fetcher });
+}
+
+export function getDigitalAssetDeletionUsages(id: string, fetcher: typeof fetch = fetch) {
+  return requestJson<{ usages: DigitalAssetUsage[] }>(assetPath(id) + "?usage=1", { cache: "no-store" }, { fallbackMessage: "无法检查资产引用", fetcher });
+}
+
+export function deleteDigitalAssetRecord(id: string, expectedRevision: number, fetcher: typeof fetch = fetch) {
+  return requestJson<{ deleted: true; mediaCleanupPending: boolean }>(assetPath(id), {
+    method: "DELETE",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ confirmed: true, expectedRevision }),
+  }, { fallbackMessage: "无法删除数字资产", fetcher });
 }
 
 export function getDigitalAssetRecord(id: string, fetcher: typeof fetch = fetch) {

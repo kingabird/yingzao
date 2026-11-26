@@ -2,7 +2,10 @@ import { randomUUID } from "node:crypto";
 import { assertAssetRevision } from "./asset-revision";
 import { defaultStoragePath, paths, repository, readStore } from "./digital-asset-repository";
 import { requiredText, normalizeInput, makeSlug, uniqueSlug } from "./digital-asset-validation";
-import type { DigitalAsset, DigitalAssetInput, DigitalAssetStatus, DigitalAssetWriteOptions } from "./digital-asset-types";
+import { removeDigitalAssetMedia } from "./digital-asset-references";
+import { readVideoProjects, withVideoProjectsLocked } from "./video-project-repository";
+import type { VideoProject } from "./video-project-schema";
+import type { DigitalAsset, DigitalAssetInput, DigitalAssetStatus, DigitalAssetStore, DigitalAssetTargetType, DigitalAssetWriteOptions } from "./digital-asset-types";
 
 // Stable public entry point; domain operations share one repository and transaction boundary.
 export { DIGITAL_ASSET_KIND_LABELS, DIGITAL_ASSET_PROFILE_FIELDS } from "./digital-asset-schema";
@@ -89,4 +92,68 @@ export async function archiveDigitalAsset(id: string, archived: boolean, options
     await commit({ assets });
     return updated;
   });
+}
+
+export type DigitalAssetUsage =
+  | { type: DigitalAssetTargetType; targetId: string }
+  | { type: "outfit-group" | "outfit-reference"; targetId: string; slug: string; name: string; usageId: string; label: string }
+  | { type: "video-frame"; targetId: string; slug: string; name: string; versionId: string; versionName: string; shotId: string; shotOrder: number; frameId: string; label: string; projectDeleting: boolean };
+
+function collectDigitalAssetUsages(asset: DigitalAsset, store: DigitalAssetStore, projects: VideoProject[]): DigitalAssetUsage[] {
+  const usages: DigitalAssetUsage[] = [
+    ...asset.projectLinks.map(({ targetId }) => ({ type: "project" as const, targetId })),
+    ...asset.videoProjectLinks.map(({ targetId }) => ({ type: "video-project" as const, targetId })),
+    ...asset.promptLinks.map(({ targetId }) => ({ type: "prompt" as const, targetId })),
+  ];
+  for (const owner of store.assets) {
+    if (owner.id === asset.id) continue;
+    const target = { targetId: owner.id, name: owner.name, slug: owner.slug };
+    for (const group of owner.outfitGroups ?? []) {
+      if (group.sourceAssetId === asset.id) usages.push({ ...target, type: "outfit-group", usageId: group.id, label: group.name });
+    }
+    for (const reference of owner.references) {
+      if (reference.sourceAssetId === asset.id) usages.push({ ...target, type: "outfit-reference", usageId: reference.id, label: reference.label });
+    }
+  }
+  for (const project of projects) {
+    for (const version of project.versions ?? []) {
+      for (const shot of version.shots) {
+        for (const frame of shot.frames) {
+          if (frame.source.type !== "digital-asset-reference" || frame.source.parentId !== asset.id) continue;
+          usages.push({
+            type: "video-frame", targetId: project.id, slug: project.slug, name: project.title,
+            versionId: version.id, versionName: version.name, shotId: shot.id, shotOrder: shot.order,
+            frameId: frame.id, label: frame.label, projectDeleting: Boolean(project.deleting),
+          });
+        }
+      }
+    }
+  }
+  return usages;
+}
+
+export async function getDigitalAssetUsages(id: string, options: DigitalAssetWriteOptions = {}) {
+  const { storagePath } = paths(options);
+  const store = await readStore(storagePath);
+  const asset = store.assets.find((item) => item.id === id);
+  if (!asset) return undefined;
+  const projects = await readVideoProjects(options.videoProjectStoragePath, { includeDeleting: true });
+  return collectDigitalAssetUsages(asset, store, projects);
+}
+
+export async function deleteDigitalAsset(id: string, options: DigitalAssetWriteOptions = {}) {
+  const { storagePath, mediaRoot } = paths(options);
+  // Video links and keyframes use the video-project lock before accessing the asset store.
+  return withVideoProjectsLocked((projects) => repository(storagePath).transaction(async (store, commit) => {
+    const asset = store.assets.find((item) => item.id === id);
+    if (!asset) return undefined;
+
+    const usages = collectDigitalAssetUsages(asset, store, projects);
+    if (usages.length) return { deleted: false as const, usages };
+    assertAssetRevision(asset.revision, options.expectedRevision ?? null);
+
+    const assets = store.assets.filter((item) => item.id !== asset.id);
+    const mediaCleanupPending = await removeDigitalAssetMedia(asset, mediaRoot, () => commit({ assets }));
+    return { deleted: true as const, mediaCleanupPending };
+  }), options.videoProjectStoragePath);
 }

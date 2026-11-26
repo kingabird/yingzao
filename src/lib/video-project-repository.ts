@@ -118,6 +118,10 @@ export async function getVideoProjectById(id: string, storagePath = defaultStora
   return project ? selectVideoProjectVersion(project, versionId) : undefined;
 }
 
+export function withVideoProjectsLocked<T>(operation: (projects: VideoProject[]) => Promise<T>, storagePath = defaultStoragePath()) {
+  return repository(storagePath).transaction(({ projects }) => operation(projects));
+}
+
 export function withVideoProjectLinkTarget<T>(id: string, operation: () => Promise<T>, storagePath = defaultStoragePath()) {
   // Keep link creation and deletion ordered across the independent repositories.
   return repository(storagePath).transaction(({ projects }) =>
@@ -379,10 +383,10 @@ export async function addVideoFrameSnapshot(
   projectId: string,
   shotId: string,
   frame: VideoFrameSnapshot,
-  options: WriteOptions = {},
+  options: WriteOptions & { validateSource?: () => Promise<void> } = {},
 ) {
   const storagePath = options.storagePath || defaultStoragePath();
-  return updateStore(storagePath, (store) => {
+  return updateStore(storagePath, async (store) => {
     const projectIndex = store.projects.findIndex((project) => project.id === projectId && !project.deleting);
     if (projectIndex < 0) return { value: store, result: undefined };
     const project = store.projects[projectIndex];
@@ -392,6 +396,7 @@ export async function addVideoFrameSnapshot(
     const active = project.versions![versionIndex];
     const shotIndex = active.shots.findIndex((shot) => shot.id === shotId);
     if (shotIndex < 0) return { value: store, result: undefined };
+    await options.validateSource?.();
     const normalized = normalizeFrame(frame, shotId, 0);
     const shot = active.shots[shotIndex];
     if (shot.frames.some((item) => item.id === normalized.id)) throw new VideoProjectValidationError("关键帧编号已存在");

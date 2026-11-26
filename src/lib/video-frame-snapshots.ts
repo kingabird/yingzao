@@ -93,7 +93,13 @@ export async function saveVideoFrameSnapshot(input: {
     sha256: videoFrameChecksum(bytes),
     createdAt: new Date().toISOString(),
   };
-  const updated = await commitFrameSnapshot(project.id, input.shotId, { ...frame, ...(versionId === "version-a" ? {} : { storageVersionId: versionId }) }, targetPath, { ...options, versionId });
+  const validateSource = input.source.type === "digital-asset-reference" ? async () => {
+    const { parentId, targetId } = input.source;
+    if (!await getDigitalAssetReferenceFile(parentId, targetId)) {
+      throw new VideoProjectValidationError("数字资产参考图已删除，请重新选择关键帧来源");
+    }
+  } : undefined;
+  const updated = await commitFrameSnapshot(project.id, input.shotId, { ...frame, ...(versionId === "version-a" ? {} : { storageVersionId: versionId }) }, targetPath, { ...options, versionId, validateSource });
   return { project: updated, frame: { ...frame, url: videoProjectFrameUrl(project.id, input.shotId, frame.id, versionId) } };
 }
 
@@ -106,7 +112,7 @@ async function commitFrameSnapshot(
   shotId: string,
   frame: VideoFrameSnapshot,
   filePath: string,
-  options: VideoFrameSnapshotOptions & { versionId?: string } = {},
+  options: VideoFrameSnapshotOptions & { versionId?: string; validateSource?: () => Promise<void> } = {},
 ) {
   try {
     const updated = await addVideoFrameSnapshot(projectId, shotId, frame, options);

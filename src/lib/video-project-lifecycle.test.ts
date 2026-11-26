@@ -4,11 +4,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test, { type TestContext } from "node:test";
 import { DELETE, GET, PATCH } from "@/app/api/video-projects/[id]/route";
-import { getDigitalAssetById, upsertDigitalAssetLink } from "./digital-assets";
+import { createDigitalAssetWithReference, deleteDigitalAsset, getDigitalAssetById, getDigitalAssetUsages, upsertDigitalAssetLink } from "./digital-assets";
 import { createPrompt, getPrompt, updatePrompt } from "./prompts";
 import { digitalAssetFixture } from "./test-support/digital-asset-fixtures";
 import { trustedJsonRequest } from "./test-request";
-import { saveUploadedVideoFrameSnapshot } from "./video-frame-snapshots";
+import { deleteVideoFrameSnapshot, saveUploadedVideoFrameSnapshot, saveVideoFrameSnapshot } from "./video-frame-snapshots";
 import { saveUploadedVideoProjectDocument } from "./video-project-documents";
 import { saveUploadedVideoProjectOutput } from "./video-project-output";
 import {
@@ -152,4 +152,31 @@ test("a cleanup failure is retryable and cannot remove files outside the project
   assert.equal((await DELETE(trustedJsonRequest(path, "DELETE", { confirmed: true }), context)).status, 204);
   assert.deepEqual(await readVideoProjects(undefined, { includeDeleting: true }), []);
   assert.deepEqual(await readFile(outsideFile), bytes);
+});
+
+test("a keyframe using an asset in an inactive video version blocks permanent asset deletion", async t => {
+  const { project, options } = await fixture(t);
+  const shotProject = await addVideoShot(project.id, {
+    title: "开场", durationSec: 15, purpose: "", actionEmotion: "", camera: "", sound: "", prompt: "", negativePrompt: "",
+  });
+  const shot = shotProject!.shots[0];
+  const asset = await createDigitalAssetWithReference({ name: "服饰", kind: "outfit" }, {
+    name: "outfit.png", type: "image/png", bytes, label: "正面", role: "other",
+  });
+  const snapshot = await saveVideoFrameSnapshot({
+    projectId: project.id, shotId: shot.id, role: "first-frame",
+    source: { type: "digital-asset-reference", parentId: asset.id, targetId: asset.references[0].id },
+  });
+  const frame = snapshot!.frame;
+  const variant = await createVideoProjectVersion(project.id, { fromVersionId: "version-a", name: "备用版本" });
+
+  await deleteVideoFrameSnapshot({ projectId: project.id, versionId: "version-a", shotId: shot.id, frameId: frame.id });
+  const usages = [{
+    type: "video-frame", targetId: project.id, name: project.title, slug: project.slug, versionId: variant!.activeVersionId,
+    versionName: "备用版本", shotId: variant!.shots[0].id, shotOrder: 1, frameId: frame.id, label: frame.label, projectDeleting: false,
+  }];
+  assert.deepEqual(await getDigitalAssetUsages(asset.id), usages);
+  assert.deepEqual(await deleteDigitalAsset(asset.id, { expectedRevision: asset.revision }), { deleted: false, usages });
+  assert.equal((await getDigitalAssetById(asset.id))?.id, asset.id);
+  assert.deepEqual(await readFile(join(options.mediaRoot, "digital-assets", asset.id, asset.references[0].fileName)), bytes);
 });
