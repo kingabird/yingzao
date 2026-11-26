@@ -1,3 +1,4 @@
+import { initializeSampleData } from "./initialize-sample-data.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import { closeSync, existsSync, openSync } from "node:fs";
 import { appendFile, mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
@@ -191,6 +192,7 @@ async function showStatus() {
 }
 
 async function runHost() {
+  if (await initializeSampleData({ root: projectRoot }) === "initialized") console.log("已载入默认示例数据，可在各资料库中编辑或删除。");
   const nextBin = join(projectRoot, "node_modules", "next", "dist", "bin", "next");
   const child = spawn(process.execPath, [nextBin, "start", "--hostname", hostname, "--port", String(port)], {
     cwd: projectRoot,

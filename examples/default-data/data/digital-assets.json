@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "assets": [
+    {
+      "id": "cc133c76-8824-435d-a906-f8c4d1db71be",
+      "slug": "asset-cc133c76-882",
+      "href": "/digital-assets/asset-cc133c76-882",
+      "name": "黎雾",
+      "kind": "character",
+      "summary": "黎雾是一位克制而有镜头感的都市生活方式时装主角，用于时尚、品牌生活方式与现代室内场景的视频生成；以标准照、动作姿态与固定服装参考维持稳定身份。",
+      "aliases": [
+        "棚拍表情女模特",
+        "棚拍表情模特",
+        "都市生活方式时装主角",
+        "固定视频角色"
+      ],
+      "tags": [
+        "数字人物",
+        "棚拍",
+        "时尚",
+        "表情",
+        "长发",
+        "视频参考",
+        "都市生活方式",
+        "高级日常",
+        "固定角色",
+        "视频角色"
+      ],
+      "profile": {
+        "appearance": "以本示例的三张参考图为脸部依据：柔和椭圆脸、深色长发、杏形眼、自然妆容与暖白肤色；保持纤细匀称的身材、脸型和五官比例。",
+        "outfit": "服装按每次选定的固定服装参考图切换；不改变人物身份、身材比例与克制高级的时装基调。",
+        "personality": "安静、自持、审美敏锐的都市生活方式女性。气质干净松弛、略带疏离感但不冷漠；常用克制浅笑、平静注视与短暂回望，避免夸张兴奋或强戏剧化表演。",
+        "background": "都市生活方式时装主角，适用于轻奢日常、咖啡馆、公寓、画廊、酒店、办公室和柔光棚拍等中性现代场景；不设定具体职业、城市或品牌。",
+        "consistency": "视频中始终保持单人、固定脸型五官、深色发色、自然妆容与身材比例。发型优先整洁侧分低马尾、低髻或柔顺披发；动作缓慢自然、手势克制、眼神稳定。每次生成优先选用本示例的全身站姿与两张表情参考图。",
+        "avoid": "避免身份、脸型、五官、发色、身材比例与自然妆容漂移；避免凌乱爆炸发、夸张表情、过度性感化动作、额外人物、肢体畸形、手指异常、品牌标识和无依据的职业设定。"
+      },
+      "source": {
+        "type": "manual"
+      },
+      "status": "active",
+      "references": [
+        {
+          "id": "d02cb843-a9e1-4aa7-9a70-5527acf39b6d",
+          "label": "棚拍全身站姿",
+          "role": "outfit",
+          "fileName": "d02cb843-a9e1-4aa7-9a70-5527acf39b6d.webp",
+          "mimeType": "image/webp",
+          "byteSize": 44486,
+          "createdAt": "2026-08-15T05:24:48.607Z",
+          "outfitGroupId": "66254d97-0e9c-4f09-a16b-84eec6309fbf"
+        },
+        {
+          "id": "cded24d1-1272-4d02-9b64-560c26d6f3ee",
+          "label": "冷淡侧望",
+          "role": "expression",
+          "fileName": "cded24d1-1272-4d02-9b64-560c26d6f3ee.webp",
+          "mimeType": "image/webp",
+          "byteSize": 50050,
+          "createdAt": "2026-08-15T05:24:48.614Z"
+        },
+        {
+          "id": "06d7d933-1884-4116-b104-34a059df3226",
+          "label": "近景微笑",
+          "role": "expression",
+          "fileName": "06d7d933-1884-4116-b104-34a059df3226.webp",
+          "mimeType": "image/webp",
+          "byteSize": 70014,
+          "createdAt": "2026-08-15T05:24:48.624Z"
+        }
+      ],
+      "projectLinks": [],
+      "promptLinks": [],
+      "revision": 1,
+      "createdAt": "2026-08-15T05:24:48.607Z",
+      "updatedAt": "2026-09-08T17:15:38.677Z",
+      "videoProjectLinks": [],
+      "outfitGroups": [
+        {
+          "id": "66254d97-0e9c-4f09-a16b-84eec6309fbf",
+          "name": "黑色方领上衣·亮片短裤",
+          "coverReferenceId": "d02cb843-a9e1-4aa7-9a70-5527acf39b6d"
+        }
+      ]
+    }
+  ]
+}

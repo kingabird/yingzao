@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "projects": [
+    {
+      "id": "8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99",
+      "slug": "tvc",
+      "href": "/videos/tvc",
+      "title": "巴黎 TVC",
+      "brief": "A more real you.",
+      "aspectRatio": "16:9",
+      "targetDurationSec": 15,
+      "scenes": [
+        {
+          "id": "scene-1",
+          "order": 1,
+          "title": "未分场",
+          "setting": "",
+          "timeOfDay": ""
+        }
+      ],
+      "shots": [
+        {
+          "id": "bf921e81-25ca-418e-ba73-809737189ac2",
+          "order": 1,
+          "sceneId": "scene-1",
+          "title": "镜头 01",
+          "durationSec": 3,
+          "purpose": "",
+          "actionEmotion": "",
+          "camera": "",
+          "sound": "",
+          "prompt": "生成一支完整的 25 秒、16:9 横版写实时装 TVC，\n采用九个镜头的电影式蒙太奇剪辑，整体从容，局部短促，有明确的情绪推进与服装展示高潮。\n\n【参考图角色】\n\n以人物身份与服装设定参考。以右侧肖像统一人物的面部特征、短卷发、肤色和配饰；以左侧正面、侧面、背面视图统一身体比例、黑色长外套的剪裁与长度、黑色内搭裙装、薄丝袜和黑色高跟鞋。\n\n其余九张分镜图分别控制对应镜头的场景、构图、姿态与摄影风格。人物面貌和服装结构以最后一张为统一依据，镜头中已有的包及环境物件按对应分镜保留。\n\n人物身份图不占影片时长。不要生成灰色摄影棚背景、三视图拼版、并排人物或角色展示板。\n\n【视觉与情绪】\n\n雨后巴黎，冷灰色建筑、湿润石板路、暖色路灯，肤色自然柔暖。保持各镜头光线衔接，保留黑色外套的织物纹理、肩线和轮廓。\n\n主角从容、自信，表演自然克制。通过行走、停留、目光和衣摆传达气质。动作速度自然，微风轻动发丝，布料具有真实重量与惯性。\n\n【九镜头时间轴】\n\n0–2 秒，图1：\n巴黎河岸与桥梁远景。镜头缓慢向前轻推，河面波光自然流动，城市环境声轻轻进入。临近切镜时，提前听到鞋跟声，引出人物。\n\n2–4 秒，图2：\n低机位近距离拍摄高跟鞋、腿部与裙摆。她自然向前迈步，鞋跟落在湿润石板路上，脚底接触明确，身体重心真实转移。裙摆稍后摆动，镜头短距离平稳跟随。鞋跟落地声清楚，与音乐形成一次自然呼应。\n\n4–8 秒，图3：\n人物正面中景。她以自然速度从容向前走，视线望向侧方，表情安静。镜头平稳后退，人物大小基本稳定，让观众看清整套穿搭。外套下摆随步伐轻动，背景行人与车辆自然经过。\n\n8–9 秒，图4：\n街头固定机位。前景行人横穿画面，形成短暂遮挡。在遮挡最明显的瞬间，干净地切入下一镜。此镜只承担城市流动与剪辑衔接。\n\n9–12.5 秒，图5：\n她已经坐在石阶上，保持参考图中的托腮与交叠双腿姿态。镜头缓慢推进，呈现轻微呼吸、发丝移动和细小的眼神变化。音乐减弱鼓点，让画面安静下来。直接展示已坐定的状态，无需演出坐下过程。\n\n12.5–15 秒，图6：\n直接切到同一坐姿的面部特写，保持手与下颌的接触关系、头部方向和光线一致。目光轻微靠近镜头，表情保持克制，头部动作极小。保留真实皮肤纹理与浅景深，让这两个坐姿镜头形成连续的情绪段落。\n\n15–16.5 秒，图7：\n低机位拍摄广场上的鸽子振翅掠过。湿润地面反射柔暖夕光，镜头保持稳定。短促振翅声与重新进入的音乐节奏一起推动画面。\n\n16.5–21 秒，图8：\n背面中景，她自然迈步向前，镜头轻轻跟随。外套衣摆随着步伐与微风向画面右侧舒展，经过自然飘动后逐渐回落。完整呈现布料展开、运动和回落的过程，突出外套剪裁、质感与重量。这是全片的视觉高潮。头发只轻微摆动，身体运动自然。\n\n21–25 秒，图9：\n明确硬切进入正面肖像。她平静、自信地看向镜头，镜头极缓慢推进，随后稳定下来。最后 3 秒保持清晰、可识别的人物画面。画面仍有细微呼吸与发丝运动，不生成额外字幕、品牌字样或片尾卡。\n\n【音乐与同步音效】\n\n同时生成完整的 25 秒原创配乐：约 90 BPM，克制的都市电子与 downtempo 风格。使用温暖低音贝斯、柔和而清楚的底鼓、稀疏踩镲、简洁电钢琴主题和轻薄合成器氛围。旋律简洁，整体从容但持续向前推进。无人声、无歌词、无旁白。\n\n0–4 秒：音乐直接进入简洁主题，不用长前奏，为鞋跟落地留出清楚的声音位置。\n4–9 秒：节奏逐渐完整，支撑人物行走与城市流动。\n9–15 秒：收弱鼓组，以贝斯、电钢琴和空气感音色承接坐姿与眼神，音乐保持连续。\n15 秒：随鸽子振翅重新带入节奏。\n16.5 秒：衣摆展开时给一个有分量但克制的音乐重音，随后让主题充分展开。\n21–25 秒：逐渐减少鼓点与音色，以简洁尾音收束，尾音在第 25 秒内自然结束，避免突然截断。\n\n同步加入低音量的城市底噪、鞋跟落地声、振翅声与轻微衣料摩擦声。重点动作声清楚，环境声不盖过音乐。声音跨镜头连续，切镜主要跟随动作和情绪变化，不要求每个鼓点都切换画面。\n\n【一致性与剪辑要求】\n\n九个镜头全部使用，顺序固定，总时长 25 秒，转场包含在上述时长内。每个镜头只完成一个明确动作。\n\n以干净硬切和一次自然行人遮挡完成衔接。坐姿到特写保持连续；背影到正面肖像采用明确切镜，不生成转身变形过渡。\n\n人物身份、身体比例、服装结构与配饰保持稳定。脚底真实着地，关节和手指自然，布料运动符合重力。避免人物复制、肢体畸变、悬浮步伐、服装变化、过度磨皮、夸张环绕、突然变焦、镜头抖动和变形转场。画面呈现真实动态摄影，不要生成静态图片轮播、拼版或水印。",
+          "negativePrompt": "",
+          "frames": [
+            {
+              "id": "c81aea90-9ac4-4f7e-8921-a5e4375c5f5e",
+              "label": "x1.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "c81aea90-9ac4-4f7e-8921-a5e4375c5f5e",
+                "originalUrl": "user-provided://video-project-upload/c81aea90-9ac4-4f7e-8921-a5e4375c5f5e"
+              },
+              "file": {
+                "fileName": "c81aea90-9ac4-4f7e-8921-a5e4375c5f5e.webp",
+                "mimeType": "image/webp",
+                "byteSize": 206630
+              },
+              "sha256": "78a057ce6e23499588f26503e6a8c1de0271b3a40ad13fc1495fc4a33513eebf",
+              "createdAt": "2026-10-10T08:09:15.724Z"
+            },
+            {
+              "id": "c654c0f6-1e0b-4a92-88ef-fb653d5b4847",
+              "label": "x2.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "c654c0f6-1e0b-4a92-88ef-fb653d5b4847",
+                "originalUrl": "user-provided://video-project-upload/c654c0f6-1e0b-4a92-88ef-fb653d5b4847"
+              },
+              "file": {
+                "fileName": "c654c0f6-1e0b-4a92-88ef-fb653d5b4847.webp",
+                "mimeType": "image/webp",
+                "byteSize": 161050
+              },
+              "sha256": "507915cd891c1725df85133d3ef50fd9885d6dc46091d40e4870f2bcfc3cc2b5",
+              "createdAt": "2026-10-10T08:19:49.196Z"
+            },
+            {
+              "id": "ad9797ab-f6a1-4038-8ab1-bfb27af10324",
+              "label": "x3.2.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "ad9797ab-f6a1-4038-8ab1-bfb27af10324",
+                "originalUrl": "user-provided://video-project-upload/ad9797ab-f6a1-4038-8ab1-bfb27af10324"
+              },
+              "file": {
+                "fileName": "ad9797ab-f6a1-4038-8ab1-bfb27af10324.webp",
+                "mimeType": "image/webp",
+                "byteSize": 103898
+              },
+              "sha256": "b6ee6d2479684b8a1ee4a5d142b82c4688af5feef960e9f9b1bd2d70561beb1d",
+              "createdAt": "2026-10-10T08:19:49.230Z"
+            },
+            {
+              "id": "16c3353f-2ef5-47ae-91c5-05377b9b8c3f",
+              "label": "x4.3.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "16c3353f-2ef5-47ae-91c5-05377b9b8c3f",
+                "originalUrl": "user-provided://video-project-upload/16c3353f-2ef5-47ae-91c5-05377b9b8c3f"
+              },
+              "file": {
+                "fileName": "16c3353f-2ef5-47ae-91c5-05377b9b8c3f.webp",
+                "mimeType": "image/webp",
+                "byteSize": 139214
+              },
+              "sha256": "c59ffbedd525c231cd3bfe1d5ccdffd55d177877beec2c82404a2ea31634ecf6",
+              "createdAt": "2026-10-10T08:19:49.273Z"
+            },
+            {
+              "id": "7f521b5e-77b2-46f3-b71d-31fa4980323b",
+              "label": "x5.0.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "7f521b5e-77b2-46f3-b71d-31fa4980323b",
+                "originalUrl": "user-provided://video-project-upload/7f521b5e-77b2-46f3-b71d-31fa4980323b"
+              },
+              "file": {
+                "fileName": "7f521b5e-77b2-46f3-b71d-31fa4980323b.webp",
+                "mimeType": "image/webp",
+                "byteSize": 116054
+              },
+              "sha256": "e177a6fe1e19b9ac8fe1a0eda840022ecbe5ae1d4a72a5c85b42ce763f5ade94",
+              "createdAt": "2026-10-10T08:19:49.306Z"
+            },
+            {
+              "id": "dd44f51e-d4dc-4544-84db-c96161a5c1f7",
+              "label": "x6.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "dd44f51e-d4dc-4544-84db-c96161a5c1f7",
+                "originalUrl": "user-provided://video-project-upload/dd44f51e-d4dc-4544-84db-c96161a5c1f7"
+              },
+              "file": {
+                "fileName": "dd44f51e-d4dc-4544-84db-c96161a5c1f7.webp",
+                "mimeType": "image/webp",
+                "byteSize": 58288
+              },
+              "sha256": "0b8e71be924b80b6d86b3b0e710273d8b59026dbfdb4123ca4995683575c0f13",
+              "createdAt": "2026-10-10T08:19:49.328Z"
+            },
+            {
+              "id": "597a1c16-b01e-44ff-9571-e108191d2821",
+              "label": "x7.1.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "597a1c16-b01e-44ff-9571-e108191d2821",
+                "originalUrl": "user-provided://video-project-upload/597a1c16-b01e-44ff-9571-e108191d2821"
+              },
+              "file": {
+                "fileName": "597a1c16-b01e-44ff-9571-e108191d2821.webp",
+                "mimeType": "image/webp",
+                "byteSize": 147616
+              },
+              "sha256": "e771e67cf88acfb9c6fd625c8fe62bc59514a72898728e279332b4d057d2776a",
+              "createdAt": "2026-10-10T08:19:49.355Z"
+            },
+            {
+              "id": "bf277edd-b34a-48e0-8c3d-bf6379dba248",
+              "label": "x8.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "bf277edd-b34a-48e0-8c3d-bf6379dba248",
+                "originalUrl": "user-provided://video-project-upload/bf277edd-b34a-48e0-8c3d-bf6379dba248"
+              },
+              "file": {
+                "fileName": "bf277edd-b34a-48e0-8c3d-bf6379dba248.webp",
+                "mimeType": "image/webp",
+                "byteSize": 69368
+              },
+              "sha256": "91f9f1850b53a33963ea5bac871d2616d98b927a392b46849c4c6fe6e4696b01",
+              "createdAt": "2026-10-10T08:19:49.389Z"
+            },
+            {
+              "id": "65be8d5b-6315-4341-bfbe-30be8b04db42",
+              "label": "x9.png",
+              "role": "reference",
+              "source": {
+                "type": "user-provided",
+                "parentId": "video-project-upload",
+                "targetId": "65be8d5b-6315-4341-bfbe-30be8b04db42",
+                "originalUrl": "user-provided://video-project-upload/65be8d5b-6315-4341-bfbe-30be8b04db42"
+              },
+              "file": {
+                "fileName": "65be8d5b-6315-4341-bfbe-30be8b04db42.webp",
+                "mimeType": "image/webp",
+                "byteSize": 62696
+              },
+              "sha256": "d62bc1583e8ffdaca206606362fe4b5f6e4e16e67920ea57102893a6fe63731b",
+              "createdAt": "2026-10-10T08:19:49.414Z"
+            }
+          ]
+        }
+      ],
+      "documents": [],
+      "versions": [
+        {
+          "id": "version-a",
+          "name": "版本 A",
+          "note": "",
+          "aspectRatio": "16:9",
+          "targetDurationSec": 15,
+          "scenes": [
+            {
+              "id": "scene-1",
+              "order": 1,
+              "title": "未分场",
+              "setting": "",
+              "timeOfDay": ""
+            }
+          ],
+          "shots": [
+            {
+              "id": "bf921e81-25ca-418e-ba73-809737189ac2",
+              "order": 1,
+              "sceneId": "scene-1",
+              "title": "镜头 01",
+              "durationSec": 3,
+              "purpose": "",
+              "actionEmotion": "",
+              "camera": "",
+              "sound": "",
+              "prompt": "生成一支完整的 25 秒、16:9 横版写实时装 TVC，\n采用九个镜头的电影式蒙太奇剪辑，整体从容，局部短促，有明确的情绪推进与服装展示高潮。\n\n【参考图角色】\n\n以人物身份与服装设定参考。以右侧肖像统一人物的面部特征、短卷发、肤色和配饰；以左侧正面、侧面、背面视图统一身体比例、黑色长外套的剪裁与长度、黑色内搭裙装、薄丝袜和黑色高跟鞋。\n\n其余九张分镜图分别控制对应镜头的场景、构图、姿态与摄影风格。人物面貌和服装结构以最后一张为统一依据，镜头中已有的包及环境物件按对应分镜保留。\n\n人物身份图不占影片时长。不要生成灰色摄影棚背景、三视图拼版、并排人物或角色展示板。\n\n【视觉与情绪】\n\n雨后巴黎，冷灰色建筑、湿润石板路、暖色路灯，肤色自然柔暖。保持各镜头光线衔接，保留黑色外套的织物纹理、肩线和轮廓。\n\n主角从容、自信，表演自然克制。通过行走、停留、目光和衣摆传达气质。动作速度自然，微风轻动发丝，布料具有真实重量与惯性。\n\n【九镜头时间轴】\n\n0–2 秒，图1：\n巴黎河岸与桥梁远景。镜头缓慢向前轻推，河面波光自然流动，城市环境声轻轻进入。临近切镜时，提前听到鞋跟声，引出人物。\n\n2–4 秒，图2：\n低机位近距离拍摄高跟鞋、腿部与裙摆。她自然向前迈步，鞋跟落在湿润石板路上，脚底接触明确，身体重心真实转移。裙摆稍后摆动，镜头短距离平稳跟随。鞋跟落地声清楚，与音乐形成一次自然呼应。\n\n4–8 秒，图3：\n人物正面中景。她以自然速度从容向前走，视线望向侧方，表情安静。镜头平稳后退，人物大小基本稳定，让观众看清整套穿搭。外套下摆随步伐轻动，背景行人与车辆自然经过。\n\n8–9 秒，图4：\n街头固定机位。前景行人横穿画面，形成短暂遮挡。在遮挡最明显的瞬间，干净地切入下一镜。此镜只承担城市流动与剪辑衔接。\n\n9–12.5 秒，图5：\n她已经坐在石阶上，保持参考图中的托腮与交叠双腿姿态。镜头缓慢推进，呈现轻微呼吸、发丝移动和细小的眼神变化。音乐减弱鼓点，让画面安静下来。直接展示已坐定的状态，无需演出坐下过程。\n\n12.5–15 秒，图6：\n直接切到同一坐姿的面部特写，保持手与下颌的接触关系、头部方向和光线一致。目光轻微靠近镜头，表情保持克制，头部动作极小。保留真实皮肤纹理与浅景深，让这两个坐姿镜头形成连续的情绪段落。\n\n15–16.5 秒，图7：\n低机位拍摄广场上的鸽子振翅掠过。湿润地面反射柔暖夕光，镜头保持稳定。短促振翅声与重新进入的音乐节奏一起推动画面。\n\n16.5–21 秒，图8：\n背面中景，她自然迈步向前，镜头轻轻跟随。外套衣摆随着步伐与微风向画面右侧舒展，经过自然飘动后逐渐回落。完整呈现布料展开、运动和回落的过程，突出外套剪裁、质感与重量。这是全片的视觉高潮。头发只轻微摆动，身体运动自然。\n\n21–25 秒，图9：\n明确硬切进入正面肖像。她平静、自信地看向镜头，镜头极缓慢推进，随后稳定下来。最后 3 秒保持清晰、可识别的人物画面。画面仍有细微呼吸与发丝运动，不生成额外字幕、品牌字样或片尾卡。\n\n【音乐与同步音效】\n\n同时生成完整的 25 秒原创配乐：约 90 BPM，克制的都市电子与 downtempo 风格。使用温暖低音贝斯、柔和而清楚的底鼓、稀疏踩镲、简洁电钢琴主题和轻薄合成器氛围。旋律简洁，整体从容但持续向前推进。无人声、无歌词、无旁白。\n\n0–4 秒：音乐直接进入简洁主题，不用长前奏，为鞋跟落地留出清楚的声音位置。\n4–9 秒：节奏逐渐完整，支撑人物行走与城市流动。\n9–15 秒：收弱鼓组，以贝斯、电钢琴和空气感音色承接坐姿与眼神，音乐保持连续。\n15 秒：随鸽子振翅重新带入节奏。\n16.5 秒：衣摆展开时给一个有分量但克制的音乐重音，随后让主题充分展开。\n21–25 秒：逐渐减少鼓点与音色，以简洁尾音收束，尾音在第 25 秒内自然结束，避免突然截断。\n\n同步加入低音量的城市底噪、鞋跟落地声、振翅声与轻微衣料摩擦声。重点动作声清楚，环境声不盖过音乐。声音跨镜头连续，切镜主要跟随动作和情绪变化，不要求每个鼓点都切换画面。\n\n【一致性与剪辑要求】\n\n九个镜头全部使用，顺序固定，总时长 25 秒，转场包含在上述时长内。每个镜头只完成一个明确动作。\n\n以干净硬切和一次自然行人遮挡完成衔接。坐姿到特写保持连续；背影到正面肖像采用明确切镜，不生成转身变形过渡。\n\n人物身份、身体比例、服装结构与配饰保持稳定。脚底真实着地，关节和手指自然，布料运动符合重力。避免人物复制、肢体畸变、悬浮步伐、服装变化、过度磨皮、夸张环绕、突然变焦、镜头抖动和变形转场。画面呈现真实动态摄影，不要生成静态图片轮播、拼版或水印。",
+              "negativePrompt": "",
+              "frames": [
+                {
+                  "id": "c81aea90-9ac4-4f7e-8921-a5e4375c5f5e",
+                  "label": "x1.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "c81aea90-9ac4-4f7e-8921-a5e4375c5f5e",
+                    "originalUrl": "user-provided://video-project-upload/c81aea90-9ac4-4f7e-8921-a5e4375c5f5e"
+                  },
+                  "file": {
+                    "fileName": "c81aea90-9ac4-4f7e-8921-a5e4375c5f5e.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 206630
+                  },
+                  "sha256": "78a057ce6e23499588f26503e6a8c1de0271b3a40ad13fc1495fc4a33513eebf",
+                  "createdAt": "2026-10-10T08:09:15.724Z"
+                },
+                {
+                  "id": "c654c0f6-1e0b-4a92-88ef-fb653d5b4847",
+                  "label": "x2.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "c654c0f6-1e0b-4a92-88ef-fb653d5b4847",
+                    "originalUrl": "user-provided://video-project-upload/c654c0f6-1e0b-4a92-88ef-fb653d5b4847"
+                  },
+                  "file": {
+                    "fileName": "c654c0f6-1e0b-4a92-88ef-fb653d5b4847.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 161050
+                  },
+                  "sha256": "507915cd891c1725df85133d3ef50fd9885d6dc46091d40e4870f2bcfc3cc2b5",
+                  "createdAt": "2026-10-10T08:19:49.196Z"
+                },
+                {
+                  "id": "ad9797ab-f6a1-4038-8ab1-bfb27af10324",
+                  "label": "x3.2.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "ad9797ab-f6a1-4038-8ab1-bfb27af10324",
+                    "originalUrl": "user-provided://video-project-upload/ad9797ab-f6a1-4038-8ab1-bfb27af10324"
+                  },
+                  "file": {
+                    "fileName": "ad9797ab-f6a1-4038-8ab1-bfb27af10324.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 103898
+                  },
+                  "sha256": "b6ee6d2479684b8a1ee4a5d142b82c4688af5feef960e9f9b1bd2d70561beb1d",
+                  "createdAt": "2026-10-10T08:19:49.230Z"
+                },
+                {
+                  "id": "16c3353f-2ef5-47ae-91c5-05377b9b8c3f",
+                  "label": "x4.3.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "16c3353f-2ef5-47ae-91c5-05377b9b8c3f",
+                    "originalUrl": "user-provided://video-project-upload/16c3353f-2ef5-47ae-91c5-05377b9b8c3f"
+                  },
+                  "file": {
+                    "fileName": "16c3353f-2ef5-47ae-91c5-05377b9b8c3f.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 139214
+                  },
+                  "sha256": "c59ffbedd525c231cd3bfe1d5ccdffd55d177877beec2c82404a2ea31634ecf6",
+                  "createdAt": "2026-10-10T08:19:49.273Z"
+                },
+                {
+                  "id": "7f521b5e-77b2-46f3-b71d-31fa4980323b",
+                  "label": "x5.0.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "7f521b5e-77b2-46f3-b71d-31fa4980323b",
+                    "originalUrl": "user-provided://video-project-upload/7f521b5e-77b2-46f3-b71d-31fa4980323b"
+                  },
+                  "file": {
+                    "fileName": "7f521b5e-77b2-46f3-b71d-31fa4980323b.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 116054
+                  },
+                  "sha256": "e177a6fe1e19b9ac8fe1a0eda840022ecbe5ae1d4a72a5c85b42ce763f5ade94",
+                  "createdAt": "2026-10-10T08:19:49.306Z"
+                },
+                {
+                  "id": "dd44f51e-d4dc-4544-84db-c96161a5c1f7",
+                  "label": "x6.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "dd44f51e-d4dc-4544-84db-c96161a5c1f7",
+                    "originalUrl": "user-provided://video-project-upload/dd44f51e-d4dc-4544-84db-c96161a5c1f7"
+                  },
+                  "file": {
+                    "fileName": "dd44f51e-d4dc-4544-84db-c96161a5c1f7.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 58288
+                  },
+                  "sha256": "0b8e71be924b80b6d86b3b0e710273d8b59026dbfdb4123ca4995683575c0f13",
+                  "createdAt": "2026-10-10T08:19:49.328Z"
+                },
+                {
+                  "id": "597a1c16-b01e-44ff-9571-e108191d2821",
+                  "label": "x7.1.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "597a1c16-b01e-44ff-9571-e108191d2821",
+                    "originalUrl": "user-provided://video-project-upload/597a1c16-b01e-44ff-9571-e108191d2821"
+                  },
+                  "file": {
+                    "fileName": "597a1c16-b01e-44ff-9571-e108191d2821.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 147616
+                  },
+                  "sha256": "e771e67cf88acfb9c6fd625c8fe62bc59514a72898728e279332b4d057d2776a",
+                  "createdAt": "2026-10-10T08:19:49.355Z"
+                },
+                {
+                  "id": "bf277edd-b34a-48e0-8c3d-bf6379dba248",
+                  "label": "x8.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "bf277edd-b34a-48e0-8c3d-bf6379dba248",
+                    "originalUrl": "user-provided://video-project-upload/bf277edd-b34a-48e0-8c3d-bf6379dba248"
+                  },
+                  "file": {
+                    "fileName": "bf277edd-b34a-48e0-8c3d-bf6379dba248.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 69368
+                  },
+                  "sha256": "91f9f1850b53a33963ea5bac871d2616d98b927a392b46849c4c6fe6e4696b01",
+                  "createdAt": "2026-10-10T08:19:49.389Z"
+                },
+                {
+                  "id": "65be8d5b-6315-4341-bfbe-30be8b04db42",
+                  "label": "x9.png",
+                  "role": "reference",
+                  "source": {
+                    "type": "user-provided",
+                    "parentId": "video-project-upload",
+                    "targetId": "65be8d5b-6315-4341-bfbe-30be8b04db42",
+                    "originalUrl": "user-provided://video-project-upload/65be8d5b-6315-4341-bfbe-30be8b04db42"
+                  },
+                  "file": {
+                    "fileName": "65be8d5b-6315-4341-bfbe-30be8b04db42.webp",
+                    "mimeType": "image/webp",
+                    "byteSize": 62696
+                  },
+                  "sha256": "d62bc1583e8ffdaca206606362fe4b5f6e4e16e67920ea57102893a6fe63731b",
+                  "createdAt": "2026-10-10T08:19:49.414Z"
+                }
+              ]
+            }
+          ],
+          "outputVideo": {
+            "id": "9c6f89a6-2f07-4678-8605-3d89263880a5",
+            "label": "巴黎 TVC · 1080p 示例.mp4",
+            "source": {
+              "type": "user-provided",
+              "originalFileName": "1009巴黎广告-Apple 设备 4K.m4v"
+            },
+            "file": {
+              "fileName": "9c6f89a6-2f07-4678-8605-3d89263880a5.mp4",
+              "mimeType": "video/mp4",
+              "byteSize": 8404370
+            },
+            "sha256": "7050e751d895d3fafc38ade3afbf610f7dc7b821ed8ca1980b0698f8aa19666a",
+            "createdAt": "2026-10-10T08:06:44.713Z"
+          },
+          "createdAt": "2026-10-10T08:04:54.404Z",
+          "updatedAt": "2026-10-10T08:19:49.419Z"
+        }
+      ],
+      "currentVersionId": "version-a",
+      "activeVersionId": "version-a",
+      "createdAt": "2026-10-10T08:04:54.404Z",
+      "updatedAt": "2026-10-10T08:19:49.419Z",
+      "outputVideo": {
+        "id": "9c6f89a6-2f07-4678-8605-3d89263880a5",
+        "label": "巴黎 TVC · 1080p 示例.mp4",
+        "source": {
+          "type": "user-provided",
+          "originalFileName": "1009巴黎广告-Apple 设备 4K.m4v"
+        },
+        "file": {
+          "fileName": "9c6f89a6-2f07-4678-8605-3d89263880a5.mp4",
+          "mimeType": "video/mp4",
+          "byteSize": 8404370
+        },
+        "sha256": "7050e751d895d3fafc38ade3afbf610f7dc7b821ed8ca1980b0698f8aa19666a",
+        "createdAt": "2026-10-10T08:06:44.713Z"
+      }
+    }
+  ]
+}

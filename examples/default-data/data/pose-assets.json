@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "poses": [
+    {
+      "id": "ed1e3228-2d43-4642-b8de-71e9c82b4391",
+      "slug": "pose-ed1e3228-2d4",
+      "href": "/poses/pose-ed1e3228-2d4",
+      "name": "台阶倚墙交叠坐姿",
+      "summary": "坐在台阶上，侧身倚靠画面右侧墙壁，双腿交叠，一腿弯曲抬起，另一腿向左下方伸展；手臂横搭在抬起的膝上，双手在墙侧自然下垂。",
+      "tags": [
+        "坐姿、交叠腿、倚墙、台阶、中性人体"
+      ],
+      "status": "active",
+      "revision": 1,
+      "variants": [
+        {
+          "id": "daff412a-1051-49d4-a906-6a82f0e9969b",
+          "role": "neutral",
+          "label": "中性人体 · neutral-articulated-v1",
+          "fileName": "daff412a-1051-49d4-a906-6a82f0e9969b.webp",
+          "mimeType": "image/webp",
+          "byteSize": 37770,
+          "createdAt": "2026-09-23T02:40:56.283Z"
+        },
+        {
+          "id": "79947cad-f72a-4739-942e-d3b49b3c4fbe",
+          "role": "reference-generated",
+          "label": "ChatGPT Image 2026年9月23日 10_47_36 (1)",
+          "fileName": "79947cad-f72a-4739-942e-d3b49b3c4fbe.webp",
+          "mimeType": "image/webp",
+          "byteSize": 93968,
+          "createdAt": "2026-09-23T03:27:26.921Z",
+          "review": {
+            "status": "selected",
+            "note": "",
+            "updatedAt": "2026-10-04T15:21:07.534Z"
+          }
+        },
+        {
+          "id": "1ad4fe3e-6e4c-41ab-a191-127ace9a1de3",
+          "role": "reference-generated",
+          "label": "ChatGPT Image 2026年9月23日 10_47_37 (2)",
+          "fileName": "1ad4fe3e-6e4c-41ab-a191-127ace9a1de3.webp",
+          "mimeType": "image/webp",
+          "byteSize": 96074,
+          "createdAt": "2026-09-23T03:27:26.939Z"
+        },
+        {
+          "id": "d8e0d076-0293-4e3f-912c-3acd49ee71b5",
+          "role": "reference-generated",
+          "label": "ChatGPT Image 2026年9月23日 10_47_37 (4)",
+          "fileName": "d8e0d076-0293-4e3f-912c-3acd49ee71b5.webp",
+          "mimeType": "image/webp",
+          "byteSize": 77984,
+          "createdAt": "2026-09-23T03:27:26.951Z"
+        },
+        {
+          "id": "3296d35c-35f5-4a53-a3d0-68cc9117db33",
+          "role": "reference-generated",
+          "label": "ChatGPT Image 2026年9月23日 11_13_54 (1)",
+          "fileName": "3296d35c-35f5-4a53-a3d0-68cc9117db33.webp",
+          "mimeType": "image/webp",
+          "byteSize": 80732,
+          "createdAt": "2026-09-23T03:27:26.961Z"
+        },
+        {
+          "id": "e47d8a12-7c73-4e46-bb24-2b84ababe401",
+          "role": "reference-generated",
+          "label": "ChatGPT Image 2026年9月23日 11_13_54 (2)",
+          "fileName": "e47d8a12-7c73-4e46-bb24-2b84ababe401.webp",
+          "mimeType": "image/webp",
+          "byteSize": 96960,
+          "createdAt": "2026-09-23T03:27:26.969Z"
+        }
+      ],
+      "createdAt": "2026-09-23T02:40:56.270Z",
+      "updatedAt": "2026-10-04T15:21:07.534Z",
+      "primaryVariantId": "1ad4fe3e-6e4c-41ab-a191-127ace9a1de3"
+    }
+  ]
+}

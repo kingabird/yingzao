@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": "articles.json",
+      "byteSize": 9425,
+      "sha256": "e688cf2e9a71dc1a1cef66c28a232e8a478ef95a064063b1a2f5528183fbe6f0"
+    },
+    {
+      "path": "digital-assets.json",
+      "byteSize": 3865,
+      "sha256": "39a0f1eb9023acdf10f9bab932ea8aa5d6c7be8719545a961273f15e888146d7"
+    },
+    {
+      "path": "media/digital-assets/cc133c76-8824-435d-a906-f8c4d1db71be/06d7d933-1884-4116-b104-34a059df3226.webp",
+      "byteSize": 70014,
+      "sha256": "0c295a4923a9b625a5f387b13f174bae3a98378efbf2585063bd2184397256f0"
+    },
+    {
+      "path": "media/digital-assets/cc133c76-8824-435d-a906-f8c4d1db71be/cded24d1-1272-4d02-9b64-560c26d6f3ee.webp",
+      "byteSize": 50050,
+      "sha256": "b66b4d958adb602b57d3b72534f6f700ab9ea072f41a3f736e04870c2728a470"
+    },
+    {
+      "path": "media/digital-assets/cc133c76-8824-435d-a906-f8c4d1db71be/d02cb843-a9e1-4aa7-9a70-5527acf39b6d.webp",
+      "byteSize": 44486,
+      "sha256": "af7dfee74c4159aa9c58e1928e5fa01b6e715a049cb241ff5e6ca2c62ffcedf6"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/00078027-41fd-4a7a-ba9c-2312d9b913e5.webp",
+      "byteSize": 195992,
+      "sha256": "2d7b142fde671f1181d3d0450abf9d3d44cf778457ed2e0ec322ab80a9f0a5ef"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/03c8d4da-9ef0-47b0-9c0a-9adc4b31aa6c.webp",
+      "byteSize": 113048,
+      "sha256": "987ae061b2a842b584439a42a60cd89edc3a668e37f5a71c0c04134c25f5c5cf"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/09d5c99d-a9d2-455c-93d2-be2a1ee5e56e.webp",
+      "byteSize": 85790,
+      "sha256": "27974b9e23802ad103cb5869ee3d5e5f253123577f0e1d809056974950f14303"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/16d823ff-046c-42cb-a86c-ad215ecf2c2c.webp",
+      "byteSize": 132810,
+      "sha256": "a059660bed1727338595304462721ff1c09a178fb46b101b654b5d55b425104c"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/2e391ae3-93b4-48e9-a323-a4c755be3747.webp",
+      "byteSize": 115864,
+      "sha256": "d39f3cf4f080c0e1468ea6684282c82d8b79bd84cc8d6f9dd8a7dc1cf22122af"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/3cf26efe-c8fc-444d-a27f-f382adbe7d8f.webp",
+      "byteSize": 206504,
+      "sha256": "578e89225eb6d0c48a03ec4d7324c04da2f9ec41a65eaaad407386b3ed61a476"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/5f5f7bea-87eb-4650-9472-eb53b937078c.webp",
+      "byteSize": 113904,
+      "sha256": "5e31ae4244dd08fe9c00a4f39cd6e11dc1a684dc0b6564d08c6bcbf6021668bd"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/7b674504-f5d9-464d-a226-bc545eb93b5c.webp",
+      "byteSize": 193384,
+      "sha256": "4a32e5b1f489da9b883f69e9ca13790fbfe436c22f1e8a45983ae544e6b9d4f6"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/88075b75-f56d-4466-9d18-c6b2a2758f73.webp",
+      "byteSize": 157998,
+      "sha256": "a8da3dce3355639cfebe094d67a5adc3f8daf445fa85856c87f913f81781d3b7"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/8deb48c7-20ed-4952-926a-c79b80c87e5e.webp",
+      "byteSize": 146010,
+      "sha256": "193140cc62eae7d12d755de4243848f2f8e89b7eb152eb4dddadf6dd74d47a55"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/9efae966-c91d-4f13-aace-c514107fb0f0.webp",
+      "byteSize": 133256,
+      "sha256": "a878f3484daea752051f46ef797afc892d415222c2bc91eacfbec32a2c673b57"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/b0d596b5-6145-4dee-80bd-2e0cc886261e.webp",
+      "byteSize": 133620,
+      "sha256": "da515db2990af37e2154750c562c68361062d69b712c697e4eaf1e8ea6d5a418"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/e3c8b322-a2a6-430e-97fc-e93b96eb8003.webp",
+      "byteSize": 203828,
+      "sha256": "7cd793b7b290b307499049b3ff580cf98806365d97a25a9e42f21f3dabdf37b3"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/eecf2d92-2c67-4b9c-9de7-7677fd0e050c.webp",
+      "byteSize": 172004,
+      "sha256": "9cfad28eac47d000c14fd135a4762fe104798cdcf060f88674d6c42612acebd4"
+    },
+    {
+      "path": "media/generated/articles/c1098228-0952-48ad-a11e-2df66fa8c86a/f86923ec-b6ca-4c04-8440-5e680d3b36bd.webp",
+      "byteSize": 123480,
+      "sha256": "01912da6c226fef35e2ecae381fb89aab56fbd841bc83a1e6e8b3e7bfbb49bd7"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/23ce0dd7-4b9f-4abc-b9c0-c7cf51ac687d.webp",
+      "byteSize": 145766,
+      "sha256": "6e902f56d8515f141695dc04368d9d1f05782dabcc2f8d7bf39a17a532e186b0"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/441d0bc3-0d2f-4f71-baec-bdc8ecf7ec62.webp",
+      "byteSize": 134944,
+      "sha256": "a44c493998205c8bb6953530f82887c21040fe503a94074ddbe7c21f6863e0fb"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/溪石游虾-2026-09-29-01.webp",
+      "byteSize": 128020,
+      "sha256": "90999aa6a1040ef9e02dfa9dac5de0dba095ff5291a128f757d85d325fe5b82e"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/秋荷锦鲤-2026-09-29-01.webp",
+      "byteSize": 136306,
+      "sha256": "bbab7e5490e059099ceb9e90833bbcedd092f64906968ecf4321b4363ecd89ff"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/芦苇白鹭-2026-09-29-01.webp",
+      "byteSize": 99190,
+      "sha256": "cb0d191b87de677efe9ec0551dec1005d3dec39d10423a37893da8c6507f58a8"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/远山归帆-2026-09-29-01.webp",
+      "byteSize": 93464,
+      "sha256": "326b488fed30f79ce314a4b119abbde0f471e7ed0a7ce33f13c323cd83dedf45"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/雾林白鹿-2026-09-29-01.webp",
+      "byteSize": 127134,
+      "sha256": "e5e538559d2945efb3a53b6e040d4bd4763008a227afe218c745a8f9abacc43a"
+    },
+    {
+      "path": "media/generated/prompts/c85fb462-ad20-481c-b6bd-9f0d1174938d/霜枝红雀-2026-09-29-01.webp",
+      "byteSize": 81868,
+      "sha256": "70525307459c1a00eab472bf451e56b8e541261074fe3c61b602b08d4680e50e"
+    },
+    {
+      "path": "media/pose-assets/ed1e3228-2d43-4642-b8de-71e9c82b4391/1ad4fe3e-6e4c-41ab-a191-127ace9a1de3.webp",
+      "byteSize": 96074,
+      "sha256": "26adba65c0f6c468472cb287d7b51cb60c71ca2913c949bad0153be2131900f3"
+    },
+    {
+      "path": "media/pose-assets/ed1e3228-2d43-4642-b8de-71e9c82b4391/3296d35c-35f5-4a53-a3d0-68cc9117db33.webp",
+      "byteSize": 80732,
+      "sha256": "ec401703b5b771355c07966ee18168ddb2e1a78b8171de5735705f29eaf7abf4"
+    },
+    {
+      "path": "media/pose-assets/ed1e3228-2d43-4642-b8de-71e9c82b4391/79947cad-f72a-4739-942e-d3b49b3c4fbe.webp",
+      "byteSize": 93968,
+      "sha256": "43211be814f7d87f916320b67bfedd00e077783de162dece205669ca98c1f1b4"
+    },
+    {
+      "path": "media/pose-assets/ed1e3228-2d43-4642-b8de-71e9c82b4391/d8e0d076-0293-4e3f-912c-3acd49ee71b5.webp",
+      "byteSize": 77984,
+      "sha256": "eaf83561f1add0a8f542ade779e3c1c636e04c585af62e84eaf76464d409a2f9"
+    },
+    {
+      "path": "media/pose-assets/ed1e3228-2d43-4642-b8de-71e9c82b4391/daff412a-1051-49d4-a906-6a82f0e9969b.webp",
+      "byteSize": 37770,
+      "sha256": "e7391542d6e066ff2016af40e02d46097a3c427d8f5d0e7e7bf9da5e645d0ec4"
+    },
+    {
+      "path": "media/pose-assets/ed1e3228-2d43-4642-b8de-71e9c82b4391/e47d8a12-7c73-4e46-bb24-2b84ababe401.webp",
+      "byteSize": 96960,
+      "sha256": "93447fa728d1796898f5a3c1b75884f92fb2a9b5e130849044b3e8ffe5db7399"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/16c3353f-2ef5-47ae-91c5-05377b9b8c3f.webp",
+      "byteSize": 139214,
+      "sha256": "c59ffbedd525c231cd3bfe1d5ccdffd55d177877beec2c82404a2ea31634ecf6"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/597a1c16-b01e-44ff-9571-e108191d2821.webp",
+      "byteSize": 147616,
+      "sha256": "e771e67cf88acfb9c6fd625c8fe62bc59514a72898728e279332b4d057d2776a"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/65be8d5b-6315-4341-bfbe-30be8b04db42.webp",
+      "byteSize": 62696,
+      "sha256": "d62bc1583e8ffdaca206606362fe4b5f6e4e16e67920ea57102893a6fe63731b"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/7f521b5e-77b2-46f3-b71d-31fa4980323b.webp",
+      "byteSize": 116054,
+      "sha256": "e177a6fe1e19b9ac8fe1a0eda840022ecbe5ae1d4a72a5c85b42ce763f5ade94"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/ad9797ab-f6a1-4038-8ab1-bfb27af10324.webp",
+      "byteSize": 103898,
+      "sha256": "b6ee6d2479684b8a1ee4a5d142b82c4688af5feef960e9f9b1bd2d70561beb1d"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/bf277edd-b34a-48e0-8c3d-bf6379dba248.webp",
+      "byteSize": 69368,
+      "sha256": "91f9f1850b53a33963ea5bac871d2616d98b927a392b46849c4c6fe6e4696b01"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/c654c0f6-1e0b-4a92-88ef-fb653d5b4847.webp",
+      "byteSize": 161050,
+      "sha256": "507915cd891c1725df85133d3ef50fd9885d6dc46091d40e4870f2bcfc3cc2b5"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/c81aea90-9ac4-4f7e-8921-a5e4375c5f5e.webp",
+      "byteSize": 206630,
+      "sha256": "78a057ce6e23499588f26503e6a8c1de0271b3a40ad13fc1495fc4a33513eebf"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/frames/dd44f51e-d4dc-4544-84db-c96161a5c1f7.webp",
+      "byteSize": 58288,
+      "sha256": "0b8e71be924b80b6d86b3b0e710273d8b59026dbfdb4123ca4995683575c0f13"
+    },
+    {
+      "path": "media/video-projects/8c263d5b-f41c-4cd5-beba-ef1cd2b9cb99/version-a/output/9c6f89a6-2f07-4678-8605-3d89263880a5.mp4",
+      "byteSize": 8404370,
+      "sha256": "7050e751d895d3fafc38ade3afbf610f7dc7b821ed8ca1980b0698f8aa19666a"
+    },
+    {
+      "path": "pose-assets.json",
+      "byteSize": 3089,
+      "sha256": "7799ee9f8fb6bfe750c4f0e36df41d0358f0bc7244cba841f27c53305cce20b7"
+    },
+    {
+      "path": "prompts.json",
+      "byteSize": 55817,
+      "sha256": "0dba8726c7d3747e39be703bcd1c861b0856008eed56cfa10b1c495b4bc74e55"
+    },
+    {
+      "path": "video-projects.json",
+      "byteSize": 29361,
+      "sha256": "756a156a4a9278f041c1b560a8eadd8184954ac6a90a88d943d67e32f2c40b20"
+    }
+  ]
+}

@@ -33,7 +33,7 @@ npm ci
 npm run dev
 ```
 
-打开 [http://127.0.0.1:3000](http://127.0.0.1:3000)。本机模式无需登录，首次使用可从提示词、文章或视频项目开始录入。构建检查需要 Git 元数据，请使用 Git 克隆。
+打开 [http://127.0.0.1:3000](http://127.0.0.1:3000)。本机模式无需登录，首次启动会载入下方默认示例，可直接查看、编辑并继续录入。构建检查需要 Git 元数据，请使用 Git 克隆。
 
 - [本机部署和后台运行](docs/deployment.md)
 - [映造助手安装和使用](extensions/yingzao-capture/README.md)
@@ -41,6 +41,20 @@ npm run dev
 - 文字转语音在首发版中默认为「未连接」，基础运行无需安装 Qwen、MLX 或配音模型。
 
 本机模式仅监听回环地址，请在本机直接访问。安全报告见 [SECURITY.md](SECURITY.md)。
+
+## 默认示例
+
+全新克隆首次执行 `npm run dev`、`npm run start` 或 `npm run start:bg` 时，会将已确认的示例与媒体复制到本机 `data/`：
+
+- 视频：**巴黎 TVC**，含成片和 9 张关键帧。
+- 文章：**Fleurs, Livres, Café**，含 15 张轮播图片。
+- 提示词：**东方自然写实水彩｜六景系列**，含 8 张已归档结果。
+- 动作：**台阶倚墙交叠坐姿**，含 6 个视觉版本。
+- 数字资产：**黎雾**，仅含黑色方领上衣这一套的「棚拍全身站姿」「冷淡侧望」「近景微笑」三张参考图。
+
+示例约 13 MiB（图片为 WebP，成片最高 1080p），随仓库提供，首次启动不需要另行下载或调用模型。它们是可编辑的创作示例，不代表当前在线任务。详见 [示例内容说明](examples/default-data/README.md)。
+
+只要 `data/` 已存在（包括空目录或符号链接），就不会自动导入、合并或覆盖；删除示例记录后重启也不会补回。指定任意 `YINGZAO_*_PATH` 自定义存储路径时也跳过导入。希望从空库开始，在首次启动前将 `.env.local` 中的 `YINGZAO_SAMPLE_DATA` 设为 `0`，或自行创建空的 `data/` 目录。不要通过删除现有资料库来重新载入示例；请在新克隆中体验。
 
 ## 验证命令
 
@@ -86,7 +100,7 @@ YINGZAO_FFMPEG_BIN=/opt/homebrew/bin/ffmpeg npm run verify:media-runtime
 - Codex 任务文件临时写入已忽略的 `data/.codex-tasks/`，任务结束后删除；同一服务进程一次只执行一个整理任务。
 - `YINGZAO_PROMPTS_PATH` 只用于显式指定另一份提示词资料，例如隔离测试；未设置时仍使用默认文件。
 - `YINGZAO_CAPTURES_PATH` 可显式指定隔离的采集箱文件。
-- 视频项目元数据存于 `data/video-projects.json`，镜头关键帧快照存于 `data/media/generated/video-projects/`；两者都是本地运行数据，不纳入 Git。`YINGZAO_VIDEO_PROJECTS_PATH` 可显式指定隔离的项目数据文件。
+- 视频项目元数据存于 `data/video-projects.json`，镜头关键帧和成片存于 `data/media/video-projects/<projectId>/<versionId>/`；两者都是本地运行数据，不纳入 Git。`YINGZAO_VIDEO_PROJECTS_PATH` 可显式指定隔离的项目数据文件。
 - 每周回顾存于 `data/weekly-reviews/YYYY-Www.md`，必须包含周次、状态、摘要、亮点和下一步等已定义的 front matter；映造只读，不运行或伪造 Codex 自动任务。`YINGZAO_WEEKLY_REVIEWS_PATH` 可显式指定隔离读取目录。
 - 模型在线状态、任务进度和生成结果必须来自真实数据源，不能根据文件存在或静态常量推断。
 
